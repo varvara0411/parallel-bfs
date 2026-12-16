@@ -1,0 +1,492 @@
+/usr/include/c++/13/ostream:574:16: missed: statement clobbers memory: std::basic_ostream<char>::put (__out_1(D), _9);
+/usr/include/c++/13/ostream:573:25: missed: statement clobbers memory: std::__ostream_insert<char, std::char_traits<char> > (__out_1(D), &__c, 1);
+/usr/include/c++/13/ostream:573:25: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/ostream:573:25: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_10, _12);
+/usr/include/c++/13/bits/stl_vector.h:738:7: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/stl_vector.h:738:7: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_10, _15);
+/usr/include/c++/13/bits/stl_vector.h:738:7: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/stl_vector.h:738:7: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: statement clobbers memory: _43 = operator new (_42);
+/usr/include/c++/13/bits/stl_uninitialized.h:1131:21: missed: statement clobbers memory: __builtin_memmove (_43, _3, _28);
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_3, _44);
+/usr/include/c++/13/bits/vector.tcc:71:22: missed: statement clobbers memory: std::__throw_length_error ("vector::reserve");
+/usr/include/c++/13/bits/vector.tcc:96:27: note: ***** Analysis succeeded with vector mode V4DI
+/usr/include/c++/13/bits/vector.tcc:96:27: note: SLPing BB part
+/usr/include/c++/13/bits/vector.tcc:96:27: note: Costing subgraph: 
+/usr/include/c++/13/bits/vector.tcc:96:27: note: node 0x22a3dbd8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:96:27: note: op template: this_15(D)->D.72515._M_impl.D.71854._M_start = _43;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	stmt 0 this_15(D)->D.72515._M_impl.D.71854._M_start = _43;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	stmt 1 this_15(D)->D.72515._M_impl.D.71854._M_finish = _10;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	children 0x22a3dcd8
+/usr/include/c++/13/bits/vector.tcc:96:27: note: node (external) 0x22a3dcd8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	{ _43, _10 }
+/usr/include/c++/13/bits/vector.tcc:96:27: note: Cost model analysis: 
+/usr/include/c++/13/bits/vector.tcc:96:27: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/vector.tcc:96:27: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/vector.tcc:96:27: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/vector.tcc:96:27: note: node 0x22a3dbd8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:96:27: note: op template: this_15(D)->D.72515._M_impl.D.71854._M_start = _43;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	stmt 0 this_15(D)->D.72515._M_impl.D.71854._M_start = _43;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	stmt 1 this_15(D)->D.72515._M_impl.D.71854._M_finish = _10;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	children 0x22a3dcd8
+/usr/include/c++/13/bits/vector.tcc:96:27: note: node (external) 0x22a3dcd8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:96:27: note: 	{ _43, _10 }
+/usr/include/c++/13/bits/vector.tcc:96:27: note: ------>vectorizing SLP node starting from: this_15(D)->D.72515._M_impl.D.71854._M_start = _43;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: vect_is_simple_use: operand _43 + _9, type of def: internal
+/usr/include/c++/13/bits/vector.tcc:96:27: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/vector.tcc:96:27: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: this_15(D)->D.72515._M_impl.D.71854._M_start
+/usr/include/c++/13/bits/vector.tcc:96:27: note: created vectp.354_26
+/usr/include/c++/13/bits/vector.tcc:96:27: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)vectp.354_26] = _5;
+/usr/include/c++/13/bits/vector.tcc:96:27: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/vector.tcc:96:27: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/vector.tcc:96:27: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: statement clobbers memory: _68 = operator new (prephitmp_61);
+/usr/include/c++/13/bits/stl_uninitialized.h:1131:21: missed: statement clobbers memory: __builtin_memmove (iftmp.32_26, _48, _2);
+/usr/include/c++/13/bits/stl_uninitialized.h:1131:21: missed: statement clobbers memory: __builtin_memcpy (_91, __position_11, _93);
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_48, _69);
+/usr/include/c++/13/bits/stl_vector.h:1899:24: missed: statement clobbers memory: std::__throw_length_error ("vector::_M_realloc_insert");
+/usr/include/c++/13/bits/vector.tcc:521:30: note: ***** Analysis succeeded with vector mode V4DI
+/usr/include/c++/13/bits/vector.tcc:521:30: note: SLPing BB part
+/usr/include/c++/13/bits/vector.tcc:521:30: note: Costing subgraph: 
+/usr/include/c++/13/bits/vector.tcc:521:30: note: node 0x22a951c8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:521:30: note: op template: this_19(D)->D.72515._M_impl.D.71854._M_start = iftmp.32_26;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	stmt 0 this_19(D)->D.72515._M_impl.D.71854._M_start = iftmp.32_26;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	stmt 1 this_19(D)->D.72515._M_impl.D.71854._M_finish = _94;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	children 0x22a952c8
+/usr/include/c++/13/bits/vector.tcc:521:30: note: node (external) 0x22a952c8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	{ iftmp.32_26, _94 }
+/usr/include/c++/13/bits/vector.tcc:521:30: note: Cost model analysis: 
+/usr/include/c++/13/bits/vector.tcc:521:30: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/vector.tcc:521:30: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/vector.tcc:521:30: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/vector.tcc:521:30: note: node 0x22a951c8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:521:30: note: op template: this_19(D)->D.72515._M_impl.D.71854._M_start = iftmp.32_26;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	stmt 0 this_19(D)->D.72515._M_impl.D.71854._M_start = iftmp.32_26;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	stmt 1 this_19(D)->D.72515._M_impl.D.71854._M_finish = _94;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	children 0x22a952c8
+/usr/include/c++/13/bits/vector.tcc:521:30: note: node (external) 0x22a952c8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/vector.tcc:521:30: note: 	{ iftmp.32_26, _94 }
+/usr/include/c++/13/bits/vector.tcc:521:30: note: ------>vectorizing SLP node starting from: this_19(D)->D.72515._M_impl.D.71854._M_start = iftmp.32_26;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: vect_is_simple_use: operand _91 + _93, type of def: internal
+/usr/include/c++/13/bits/vector.tcc:521:30: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/vector.tcc:521:30: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: this_19(D)->D.72515._M_impl.D.71854._M_start
+/usr/include/c++/13/bits/vector.tcc:521:30: note: created vectp.361_42
+/usr/include/c++/13/bits/vector.tcc:521:30: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)vectp.361_42] = _55;
+/usr/include/c++/13/bits/vector.tcc:521:30: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/vector.tcc:521:30: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/vector.tcc:521:30: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/stl_algobase.h:930:22: missed: couldn't vectorize loop
+/usr/include/c++/13/bits/stl_algobase.h:930:22: missed: not vectorized: loop nest containing two or more consecutive inner loops cannot be vectorized
+src/bfs_levels.hpp:40:29: missed: couldn't vectorize loop
+src/bfs_levels.hpp:40:29: missed: not vectorized: control flow in loop.
+src/bfs_levels.hpp:28:22: missed: couldn't vectorize loop
+src/bfs_levels.hpp:28:22: missed: not vectorized: control flow in loop.
+src/bfs_levels.hpp:31:31: optimized: loop vectorized using 32 byte vectors
+src/bfs_levels.hpp:31:31: optimized:  loop versioned for vectorization because of possible aliasing
+src/bfs_levels.hpp:31:31: optimized: loop vectorized using 16 byte vectors
+src/bfs_levels.hpp:8:25: note: vectorized 1 loops in function.
+src/bfs_levels.hpp:8:25: missed: splitting region at control altering definition _154 = operator new (prephitmp_201);
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: statement clobbers memory: _138 = operator new (_137);
+/usr/include/c++/13/bits/stl_algobase.h:931:11: missed: statement clobbers memory: __builtin_memset (_138, 255, _102);
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: not vectorized: statement can throw an exception: _154 = operator new (prephitmp_201);
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: ***** Analysis succeeded with vector mode V8SI
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: SLPing BB part
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x22be7ab8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)distance_37(D)]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x22be7b38
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x22be7b38 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node 0x22be7bb8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: op template: MEM[(struct _Vector_impl_data *)&candidates]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&candidates]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&candidates]._M_end_of_storage = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	children 0x22be7c38
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node (constant) 0x22be7c38 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node 0x22be7ab8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: op template: MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 0 MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 1 MEM[(struct _Vector_impl_data *)distance_37(D)]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	children 0x22be7b38
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node (constant) 0x22be7b38 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)distance_37(D)]._M_start
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: created vectp.405_232
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)vectp.405_232] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:100:16: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node 0x22be7bb8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: op template: MEM[(struct _Vector_impl_data *)&candidates]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&candidates]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&candidates]._M_end_of_storage = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	children 0x22be7c38
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: node (constant) 0x22be7c38 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&candidates]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&candidates]._M_finish
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: created &MEM[(struct _Vector_impl_data *)&candidates]._M_finish
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: add new stmt: MEM <vector(2) long unsigned int> [(unsigned char * *)&candidates + 8B] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:100:16: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/stl_vector.h:100:16: missed: splitting region at dominance boundary bb14
+/usr/include/c++/13/bits/stl_vector.h:100:16: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_vector.h:100:16: missed: splitting region at dominance boundary bb16
+/usr/include/c++/13/bits/stl_algobase.h:951:18: missed: statement clobbers memory: __builtin_memset (_154, 0, prephitmp_201);
+src/bfs_levels.hpp:16:21: note: ***** Analysis failed with vector mode V4DI
+src/bfs_levels.hpp:16:21: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/bfs_levels.hpp:16:21: missed: splitting region at dominance boundary bb10
+src/bfs_levels.hpp:16:21: missed: not vectorized: statement can throw an exception: std::vector<int>::reserve (&frontier, prephitmp_130);
+src/bfs_levels.hpp:17:17: missed: not vectorized: statement can throw an exception: std::vector<int>::reserve (&next, _8);
+/usr/include/c++/13/bits/stl_vector.h:1292:21: missed: not vectorized: statement can throw an exception: std::vector<int>::_M_realloc_insert<const int&> (&frontier, D.106834, &start);
+/usr/include/c++/13/bits/stl_algobase.h:931:11: missed: statement clobbers memory: __builtin_memset (iftmp.14_94, 0, _142);
+/usr/include/c++/13/bits/stl_vector.h:1292:21: missed: not vectorized: statement can throw an exception: std::vector<int>::_M_realloc_insert<const int&> (&next, D.106841, &v);
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (prephitmp_174, _187);
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (_257, _194);
+/usr/include/c++/13/bits/new_allocator.h:172:26: missed: statement clobbers memory: operator delete (iftmp.14_94, prephitmp_201);
+src/bfs_levels.hpp:51:1: missed: statement clobbers memory: std::vector<int>::~vector (&next);
+src/bfs_levels.hpp:8:25: missed: not vectorized: statement can throw an exception: resx 17
+src/bfs_levels.hpp:51:1: missed: statement clobbers memory: std::vector<int>::~vector (&frontier);
+src/bfs_levels.hpp:8:25: missed: not vectorized: statement can throw an exception: resx 16
+src/bfs_levels.hpp:51:1: missed: statement clobbers memory: std::vector<unsigned char>::~vector (&candidates);
+src/bfs_levels.hpp:8:25: missed: not vectorized: statement can throw an exception: resx 15
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ***** Analysis succeeded with vector mode V4DI
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: SLPing BB part
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x22be7c38 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)&frontier]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&frontier]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&frontier]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x22be7ab8
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x22be7ab8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x22be7a38 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)&next]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&next]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&next]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x22be7cb8
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x22be7cb8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be7db8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&frontier]._M_start = prephitmp_145;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&frontier]._M_start = prephitmp_145;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&frontier]._M_finish = prephitmp_122;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be8038
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (external) 0x22be8038 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ prephitmp_145, prephitmp_122 }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Cost model analysis for part in loop 1:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be80b8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&next]._M_start = _260;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&next]._M_start = _260;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&next]._M_finish = _192;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be82b8
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (external) 0x22be82b8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ _260, _192 }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Cost model analysis for part in loop 1:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be7c38 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&frontier]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&frontier]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&frontier]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be7ab8
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (constant) 0x22be7ab8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&frontier]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&frontier]._M_start
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: created &MEM[(struct _Vector_impl_data *)&frontier]
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)&frontier] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:115:13: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be7a38 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&next]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&next]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&next]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be7cb8
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (constant) 0x22be7cb8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&next]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&next]._M_start
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: created &MEM[(struct _Vector_impl_data *)&next]
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)&next] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:115:13: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be7db8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&frontier]._M_start = prephitmp_145;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&frontier]._M_start = prephitmp_145;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&frontier]._M_finish = prephitmp_122;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be8038
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (external) 0x22be8038 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ prephitmp_145, prephitmp_122 }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&frontier]._M_start = prephitmp_145;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vect_is_simple_use: operand prephitmp_122 = PHI <prephitmp_235(43), prephitmp_199(34)>, type of def: internal
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&frontier]._M_start
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: created &MEM[(struct _Vector_impl_data *)&frontier]
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)&frontier] = _300;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:115:13: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node 0x22be80b8 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: op template: MEM[(struct _Vector_impl_data *)&next]._M_start = _260;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 0 MEM[(struct _Vector_impl_data *)&next]._M_start = _260;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	stmt 1 MEM[(struct _Vector_impl_data *)&next]._M_finish = _192;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	children 0x22be82b8
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: node (external) 0x22be82b8 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: 	{ _260, _192 }
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)&next]._M_start = _260;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vect_is_simple_use: operand _192 = PHI <prephitmp_122(64), prephitmp_95(22)>, type of def: internal
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)&next]._M_start
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: created &MEM[(struct _Vector_impl_data *)&next]
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: add new stmt: MEM <vector(2) long unsigned int> [(int * *)&next] = _111;
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:115:13: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:115:13: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/stl_vector.h:115:13: missed: splitting region at dominance boundary bb60
+/usr/include/c++/13/bits/stl_vector.h:1910:24: missed: not vectorized: statement can throw an exception: std::__throw_length_error ("cannot create std::vector larger than max_size()");
+/usr/include/c++/13/bits/stl_vector.h:1910:24: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_vector.h:1910:24: missed: splitting region at dominance boundary bb3
+src/bfs_levels.hpp:51:1: missed: statement clobbers memory: std::vector<int>::~vector (distance_37(D));
+src/bfs_levels.hpp:51:1: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/stl_vector.h:1910:24: missed: statement clobbers memory: std::__throw_length_error ("cannot create std::vector larger than max_size()");
+/usr/include/c++/13/bits/stl_vector.h:1910:24: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/random.tcc:412:42: optimized: loop vectorized using 32 byte vectors
+/usr/include/c++/13/bits/random.tcc:404:32: optimized: loop vectorized using 32 byte vectors
+/usr/include/c++/13/bits/random.tcc:404:32: optimized: loop vectorized using 16 byte vectors
+/usr/include/c++/13/bits/random.tcc:397:5: note: vectorized 2 loops in function.
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Re-trying analysis with vector mode V16QI
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Analysis failed with vector mode V16QI
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Re-trying analysis with vector mode V8QI
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Analysis failed with vector mode V8QI
+/usr/include/c++/13/bits/random.tcc:420:17: note: ***** Re-trying analysis with vector mode V4QI
+/usr/include/c++/13/bits/random.tcc:422:38: note: ***** Analysis failed with vector mode V4QI
+src/graph.hpp:33:31: missed: couldn't vectorize loop
+src/graph.hpp:33:31: missed: not vectorized: multiple nested loops.
+src/graph.hpp:33:31: missed: couldn't vectorize loop
+src/graph.hpp:33:31: missed: not vectorized: control flow in loop.
+/usr/include/c++/13/bits/random.tcc:3365:34: missed: couldn't vectorize loop
+/usr/include/c++/13/bits/random.tcc:3365:34: missed: not vectorized: control flow in loop.
+/usr/include/c++/13/bits/random.tcc:333:32: missed: couldn't vectorize loop
+/usr/include/c++/13/bits/random.tcc:335:14: missed: not vectorized: no vectype for stmt: __x_39 = generator._M_x[_38];
+ scalar_type: long unsigned int
+src/graph.hpp:26:14: note: vectorized 0 loops in function.
+/usr/include/c++/13/bits/new_allocator.h:151:48: missed: statement clobbers memory: _65 = operator new (powmult_85);
+/usr/include/c++/13/bits/stl_algobase.h:951:18: missed: statement clobbers memory: __builtin_memset (_65, 0, powmult_85);
+/usr/include/c++/13/bits/random.tcc:459:13: missed: statement clobbers memory: std::mersenne_twister_engine<long unsigned int, 32, 624, 397, 31, 2567483615, 11, 4294967295, 7, 2636928640, 15, 4022730752, 18, 1812433253>::_M_gen_rand (&generator);
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ***** Analysis succeeded with vector mode V8SI
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: SLPing BB part
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Costing subgraph: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x22d4f388 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x22d4f408
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x22d4f408 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis: 
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Cost model analysis for part in loop 0:
+  Vector cost: 32
+  Scalar cost: 32
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Basic block will be vectorized using SLP
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: Vectorizing SLP tree:
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node 0x22d4f388 (max_nunits=2, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: op template: MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 0 MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	stmt 1 MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_finish = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	children 0x22d4f408
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: node (constant) 0x22d4f408 (max_nunits=1, refcnt=1) vector(2) long unsigned int
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: 	{ 0B, 0B }
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ------>vectorizing SLP node starting from: MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start = 0B;
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: vect_is_simple_use: operand 0B, type of def: constant
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: transform store. ncopies = 1
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: create vector_type-pointer variable to type: vector(2) long unsigned int  vectorizing a pointer ref: MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_start
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: created vectp.558_70
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: add new stmt: MEM <vector(2) long unsigned int> [(unsigned char * *)vectp.558_70] = { 0, 0 };
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: vectorizing stmts using SLP.
+/usr/include/c++/13/bits/stl_vector.h:100:4: optimized: basic block part vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_vector.h:100:4: note: ***** The result for vector mode V32QI would be the same
+/usr/include/c++/13/bits/stl_algo.h:5714:24: missed: couldn't vectorize loop
+/usr/include/c++/13/bits/stl_algo.h:5715:2: missed: not vectorized: unsupported use in stmt.
+/usr/include/c++/13/bits/stl_algo.h:5714:24: note: ***** Analysis failed with vector mode V8SI
+/usr/include/c++/13/bits/stl_algo.h:5714:24: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+/usr/include/c++/13/bits/stl_algobase.h:2127:22: optimized: loop vectorized using 32 byte vectors
+/usr/include/c++/13/bits/stl_algobase.h:2127:22: optimized: loop vectorized using 16 byte vectors
+src/bfs_levels.cpp:10:5: note: vectorized 1 loops in function.
+src/bfs_levels.cpp:10:5: missed: splitting region at control altering definition _96 = std::__cxx11::basic_string<char>::_M_create (&D.96618, &__dnew, 0);
+/usr/include/c++/13/bits/char_traits.h:399:25: missed: statement clobbers memory: _92 = __builtin_strlen (_2);
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: not vectorized: statement can throw an exception: _96 = std::__cxx11::basic_string<char>::_M_create (&D.96618, &__dnew, 0);
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: splitting region at dominance boundary bb8
+/usr/include/c++/13/bits/basic_string.tcc:229:13: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/basic_string.tcc:229:13: missed: splitting region at dominance boundary bb12
+/usr/include/c++/13/bits/basic_string.h:250:31: note: ***** Analysis failed with vector mode V4DI
+/usr/include/c++/13/bits/basic_string.h:250:31: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+/usr/include/c++/13/bits/basic_string.h:250:31: missed: splitting region at dominance boundary bb13
+/usr/include/c++/13/bits/char_traits.h:435:49: missed: statement clobbers memory: __builtin_memcpy (_151, _2, _92);
+/usr/include/c++/13/bits/char_traits.h:435:49: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/char_traits.h:435:49: missed: splitting region at dominance boundary bb27
+/usr/include/c++/13/ext/string_conversions.h:82:34: missed: statement clobbers memory: _107 = strtol (_33, &__endptr, 10);
+/usr/include/c++/13/bits/basic_string.h:804:19: missed: statement clobbers memory: std::__cxx11::basic_string<char>::_M_dispose (&D.96618);
+src/bfs_levels.cpp:22:5: note: ***** Analysis failed with vector mode V4DI
+src/bfs_levels.cpp:22:5: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/bfs_levels.cpp:22:5: missed: splitting region at control altering definition distance = bfs_levels (&graph, 0); [return slot optimization]
+src/bfs_levels.cpp:31:54: missed: statement clobbers memory: graph = generate_graph (n_79, 1.00000000000000002081668171172168513294309377670288085938e-2, 42); [return slot optimization]
+src/bfs_levels.cpp:33:38: missed: statement clobbers memory: start_time_27 = omp_get_wtime ();
+src/bfs_levels.cpp:35:56: missed: not vectorized: statement can throw an exception: distance = bfs_levels (&graph, 0); [return slot optimization]
+src/bfs_levels.cpp:35:56: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:35:56: missed: splitting region at control altering definition _36 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9a\xd0\xbe\xd0\xbb\xd0\xb8\xd1\x87\xd0\xb5\xd1\x81\xd1\x82\xd0\xb2\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd: ");
+src/bfs_levels.cpp:37:40: missed: statement clobbers memory: _4 = omp_get_wtime ();
+src/bfs_levels.cpp:50:18: missed: not vectorized: statement can throw an exception: _36 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9a\xd0\xbe\xd0\xbb\xd0\xb8\xd1\x87\xd0\xb5\xd1\x81\xd1\x82\xd0\xb2\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd: ");
+src/bfs_levels.cpp:50:18: note: ***** Analysis failed with vector mode V4DI
+src/bfs_levels.cpp:50:18: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/bfs_levels.cpp:50:18: missed: splitting region at control altering definition _38 = std::basic_ostream<char>::operator<< (_36, n_79);
+src/bfs_levels.cpp:50:64: missed: not vectorized: statement can throw an exception: _38 = std::basic_ostream<char>::operator<< (_36, n_79);
+src/bfs_levels.cpp:50:64: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:50:64: missed: splitting region at control altering definition _41 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9f\xd0\xbe\xd1\x81\xd0\xb5\xd1\x89\xd0\xb5\xd0\xbd\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd: ");
+src/bfs_levels.cpp:50:64: missed: not vectorized: statement can throw an exception: std::operator<<.isra (_38, 10);
+src/bfs_levels.cpp:51:18: missed: not vectorized: statement can throw an exception: _41 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9f\xd0\xbe\xd1\x81\xd0\xb5\xd1\x89\xd0\xb5\xd0\xbd\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd: ");
+src/bfs_levels.cpp:51:18: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:51:18: missed: splitting region at control altering definition _43 = std::basic_ostream<char>::operator<< (_41, visited_count_149);
+src/bfs_levels.cpp:51:72: missed: not vectorized: statement can throw an exception: _43 = std::basic_ostream<char>::operator<< (_41, visited_count_149);
+src/bfs_levels.cpp:51:72: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:51:72: missed: splitting region at control altering definition _46 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9c\xd0\xb0\xd0\xba\xd1\x81\xd0\xb8\xd0\xbc\xd0\xb0\xd0\xbb\xd1\x8c\xd0\xbd\xd0\xbe\xd0\xb5 \xd1\x80\xd0\xb0\xd1\x81\xd1\x81\xd1\x82\xd0\xbe\xd1\x8f\xd0\xbd\xd0\xb8\xd0\xb5: ");
+src/bfs_levels.cpp:51:72: missed: not vectorized: statement can throw an exception: std::operator<<.isra (_43, 10);
+src/bfs_levels.cpp:52:18: missed: not vectorized: statement can throw an exception: _46 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x9c\xd0\xb0\xd0\xba\xd1\x81\xd0\xb8\xd0\xbc\xd0\xb0\xd0\xbb\xd1\x8c\xd0\xbd\xd0\xbe\xd0\xb5 \xd1\x80\xd0\xb0\xd1\x81\xd1\x81\xd1\x82\xd0\xbe\xd1\x8f\xd0\xbd\xd0\xb8\xd0\xb5: ");
+src/bfs_levels.cpp:52:18: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:52:18: missed: splitting region at control altering definition _48 = std::basic_ostream<char>::operator<< (_46, max_distance_34);
+src/bfs_levels.cpp:52:87: missed: not vectorized: statement can throw an exception: _48 = std::basic_ostream<char>::operator<< (_46, max_distance_34);
+src/bfs_levels.cpp:52:87: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:52:87: missed: splitting region at control altering definition _51 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x92\xd1\x80\xd0\xb5\xd0\xbc\xd1\x8f \xd0\xbe\xd0\xb1\xd1\x85\xd0\xbe\xd0\xb4\xd0\xb0: ");
+src/bfs_levels.cpp:52:87: missed: not vectorized: statement can throw an exception: std::operator<<.isra (_48, 10);
+src/bfs_levels.cpp:55:18: missed: not vectorized: statement can throw an exception: _51 = std::operator<< <std::char_traits<char> > (&cout, "\xd0\x92\xd1\x80\xd0\xb5\xd0\xbc\xd1\x8f \xd0\xbe\xd0\xb1\xd1\x85\xd0\xbe\xd0\xb4\xd0\xb0: ");
+src/bfs_levels.cpp:55:18: note: ***** Analysis failed with vector mode V4DI
+src/bfs_levels.cpp:55:18: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V4DI
+src/bfs_levels.cpp:55:18: missed: splitting region at control altering definition _77 = std::basic_ostream<char>::_M_insert<double> (_51, elapsed_time_30);
+/usr/include/c++/13/ostream:223:25: missed: not vectorized: statement can throw an exception: _77 = std::basic_ostream<char>::_M_insert<double> (_51, elapsed_time_30);
+/usr/include/c++/13/ostream:223:25: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/ostream:223:25: missed: splitting region at dominance boundary bb57
+/usr/include/c++/13/ostream:223:25: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/ostream:223:25: missed: splitting region at dominance boundary bb54
+src/bfs_levels.cpp:55:65: missed: not vectorized: statement can throw an exception: std::operator<< <std::char_traits<char> > (_77, " \xd1\x81\n");
+src/bfs_levels.cpp:58:1: missed: statement clobbers memory: std::vector<int>::~vector (&distance);
+src/graph.hpp:8:8: missed: statement clobbers memory: std::vector<unsigned char>::~vector (&graph.adjacency);
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb52
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb50
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb48
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb46
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb44
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb42
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb40
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb38
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb69
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb70
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb95
+src/bfs_levels.cpp:58:1: missed: statement clobbers memory: std::vector<int>::~vector (&distance);
+src/bfs_levels.cpp:10:5: missed: not vectorized: statement can throw an exception: resx 14
+src/bfs_levels.cpp:58:1: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:58:1: missed: splitting region at dominance boundary bb121
+src/bfs_levels.cpp:58:1: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:58:1: missed: splitting region at dominance boundary bb77
+src/bfs_levels.cpp:58:1: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:58:1: missed: splitting region at dominance boundary bb72
+src/bfs_levels.cpp:58:1: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:58:1: missed: splitting region at dominance boundary bb73
+src/bfs_levels.cpp:58:1: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:58:1: missed: splitting region at dominance boundary bb26
+src/graph.hpp:8:8: missed: statement clobbers memory: std::vector<unsigned char>::~vector (&graph.adjacency);
+src/graph.hpp:8:8: note: ***** Analysis failed with vector mode VOID
+src/graph.hpp:8:8: missed: splitting region at dominance boundary bb17
+src/bfs_levels.cpp:23:22: missed: statement clobbers memory: std::operator<< <std::char_traits<char> > (&cerr, "\xd0\x9a\xd0\xbe\xd0\xbb\xd0\xb8\xd1\x87\xd0\xb5\xd1\x81\xd1\x82\xd0\xb2\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd \xd0\xb4\xd0\xbe\xd0\xbb\xd0\xb6\xd0\xbd\xd0\xbe \xd0\xb1\xd1\x8b\xd1\x82\xd1\x8c \xd0\xbf\xd0\xbe\xd0\xbb\xd0\xbe\xd0\xb6\xd0\xb8\xd1\x82\xd0\xb5\xd0\xbb\xd1\x8c\xd0\xbd\xd1\x8b\xd0\xbc\n");
+src/bfs_levels.cpp:23:22: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:23:22: missed: splitting region at dominance boundary bb14
+/usr/include/c++/13/ext/string_conversions.h:88:27: missed: not vectorized: statement can throw an exception: std::__throw_out_of_range ("stoi");
+/usr/include/c++/13/ext/string_conversions.h:88:27: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/ext/string_conversions.h:88:27: missed: splitting region at dominance boundary bb23
+/usr/include/c++/13/ext/string_conversions.h:85:31: missed: not vectorized: statement can throw an exception: std::__throw_invalid_argument ("stoi");
+/usr/include/c++/13/ext/string_conversions.h:85:31: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/ext/string_conversions.h:85:31: missed: splitting region at dominance boundary bb4
+src/bfs_levels.cpp:10:5: missed: not vectorized: statement can throw an exception: resx 22
+/usr/include/c++/13/bits/basic_string.h:804:19: missed: statement clobbers memory: std::__cxx11::basic_string<char>::_M_dispose (&D.96618);
+src/bfs_levels.cpp:10:5: missed: not vectorized: statement can throw an exception: resx 6
+/usr/include/c++/13/bits/basic_string.h:804:23: note: ***** Analysis failed with vector mode V8SI
+/usr/include/c++/13/bits/basic_string.h:804:23: note: ***** Skipping vector mode V32QI, which would repeat the analysis for V8SI
+/usr/include/c++/13/bits/basic_string.h:804:23: missed: splitting region at dominance boundary bb64
+/usr/include/c++/13/bits/basic_string.h:646:28: missed: not vectorized: statement can throw an exception: std::__throw_logic_error ("basic_string: construction from null is not valid");
+/usr/include/c++/13/bits/basic_string.h:646:28: note: ***** Analysis failed with vector mode VOID
+/usr/include/c++/13/bits/basic_string.h:646:28: missed: splitting region at dominance boundary bb91
+src/bfs_levels.cpp:16:11: missed: statement clobbers memory: _19 = __builtin_eh_filter (2);
+src/bfs_levels.cpp:16:38: missed: statement clobbers memory: _3 = __builtin_eh_pointer (2);
+src/bfs_levels.cpp:16:38: missed: statement clobbers memory: __cxa_begin_catch (_3);
+src/bfs_levels.cpp:17:26: missed: not vectorized: statement can throw an exception: std::operator<< <std::char_traits<char> > (&cerr, "\xd0\x9d\xd0\xb5\xd0\xba\xd0\xbe\xd1\x80\xd1\x80\xd0\xb5\xd0\xba\xd1\x82\xd0\xbd\xd0\xbe\xd0\xb5 \xd0\xba\xd0\xbe\xd0\xbb\xd0\xb8\xd1\x87\xd0\xb5\xd1\x81\xd1\x82\xd0\xb2\xd0\xbe \xd0\xb2\xd0\xb5\xd1\x80\xd1\x88\xd0\xb8\xd0\xbd\n");
+src/bfs_levels.cpp:19:9: missed: statement clobbers memory: __cxa_end_catch ();
+src/bfs_levels.cpp:19:9: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:19:9: missed: splitting region at dominance boundary bb60
+src/bfs_levels.cpp:19:9: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:19:9: missed: splitting region at dominance boundary bb68
+src/bfs_levels.cpp:10:5: note: ***** Analysis failed with vector mode VOID
+src/bfs_levels.cpp:19:9: missed: statement clobbers memory: __cxa_end_catch ();
+src/bfs_levels.cpp:19:9: note: ***** Analysis failed with vector mode VOID

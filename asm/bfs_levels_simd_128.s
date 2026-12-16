@@ -1,0 +1,2140 @@
+	.file	"bfs_levels_simd.cpp"
+	.intel_syntax noprefix
+# GNU C++17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (x86_64-linux-gnu)
+#	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
+
+# GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+# options passed: -march=tigerlake -mmmx -mpopcnt -msse -msse2 -msse3 -mssse3 -msse4.1 -msse4.2 -mavx -mavx2 -mno-sse4a -mno-fma4 -mno-xop -mfma -mavx512f -mbmi -mbmi2 -maes -mpclmul -mavx512vl -mavx512bw -mavx512dq -mavx512cd -mno-avx512er -mno-avx512pf -mavx512vbmi -mavx512ifma -mno-avx5124vnniw -mno-avx5124fmaps -mavx512vpopcntdq -mavx512vbmi2 -mgfni -mvpclmulqdq -mavx512vnni -mavx512bitalg -mno-avx512bf16 -mavx512vp2intersect -mno-3dnow -madx -mabm -mno-cldemote -mclflushopt -mclwb -mno-clzero -mcx16 -mno-enqcmd -mf16c -mfsgsbase -mfxsr -mno-hle -msahf -mno-lwp -mlzcnt -mmovbe -mmovdir64b -mmovdiri -mno-mwaitx -mno-pconfig -mno-pku -mno-prefetchwt1 -mprfchw -mno-ptwrite -mrdpid -mrdrnd -mrdseed -mno-rtm -mno-serialize -mno-sgx -msha -mshstk -mno-tbm -mno-tsxldtrk -mvaes -mno-waitpkg -mno-wbnoinvd -mxsave -mxsavec -mxsaveopt -mxsaves -mno-amx-tile -mno-amx-int8 -mno-amx-bf16 -mno-uintr -mno-hreset -mno-kl -mno-widekl -mno-avxvnni -mno-avx512fp16 -mno-avxifma -mno-avxvnniint8 -mno-avxneconvert -mno-cmpccxadd -mno-amx-fp16 -mno-prefetchi -mno-raoint -mno-amx-complex --param=l1-cache-size=48 --param=l1-cache-line-size=64 --param=l2-cache-size=12288 -mtune=tigerlake -mprefer-vector-width=128 -masm=intel -O2 -std=c++17 -ftree-vectorize -fopenmp -fasynchronous-unwind-tables -fstack-protector-strong -fstack-clash-protection -fcf-protection
+	.text
+#APP
+	.globl _ZSt21ios_base_library_initv
+#NO_APP
+	.p2align 4
+	.type	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0, @function
+_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0:
+.LFB5712:
+	.cfi_startproc
+	sub	rsp, 24	#,
+	.cfi_def_cfa_offset 32
+# /usr/include/c++/13/ostream:572:       if (__out.width() != 0)
+	mov	rax, QWORD PTR [rdi]	# __out_1(D)->_vptr.basic_ostream, __out_1(D)->_vptr.basic_ostream
+# /usr/include/c++/13/ostream:570:     operator<<(basic_ostream<char, _Traits>& __out, char __c)
+	mov	BYTE PTR 12[rsp], sil	# __c, tmp97
+# /usr/include/c++/13/bits/ios_base.h:756:     { return _M_width; }
+	mov	rax, QWORD PTR -24[rax]	# MEM[(long int *)_2 + -24B], MEM[(long int *)_2 + -24B]
+# /usr/include/c++/13/ostream:572:       if (__out.width() != 0)
+	cmp	QWORD PTR 16[rdi+rax], 0	# MEM[(const struct ios_base *)_5]._M_width,
+	je	.L2	#,
+# /usr/include/c++/13/ostream:573: 	return __ostream_insert(__out, &__c, 1);
+	lea	rsi, 12[rsp]	# tmp94,
+	mov	edx, 1	#,
+	call	_ZSt16__ostream_insertIcSt11char_traitsIcEERSt13basic_ostreamIT_T0_ES6_PKS3_l@PLT	#
+.L4:
+# /usr/include/c++/13/ostream:576:     }
+	add	rsp, 24	#,
+	.cfi_remember_state
+	.cfi_def_cfa_offset 8
+	ret	
+.L2:
+	.cfi_restore_state
+# /usr/include/c++/13/ostream:574:       __out.put(__c);
+	movsx	esi, BYTE PTR 12[rsp]	# __c, __c
+	call	_ZNSo3putEc@PLT	#
+# /usr/include/c++/13/ostream:575:       return __out;
+	jmp	.L4	#
+	.cfi_endproc
+.LFE5712:
+	.size	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0, .-_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0
+	.section	.text._ZNSt6vectorIhSaIhEED2Ev,"axG",@progbits,_ZNSt6vectorIhSaIhEED5Ev,comdat
+	.align 2
+	.p2align 4
+	.weak	_ZNSt6vectorIhSaIhEED2Ev
+	.type	_ZNSt6vectorIhSaIhEED2Ev, @function
+_ZNSt6vectorIhSaIhEED2Ev:
+.LFB5113:
+	.cfi_startproc
+	endbr64	
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rax, QWORD PTR [rdi]	# _10, MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.66103._M_start
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	rax, rax	# _10
+	je	.L9	#,
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rsi, QWORD PTR 16[rdi]	# MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.66103._M_end_of_storage, MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.66103._M_end_of_storage
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, rax	#, _10
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	sub	rsi, rax	# tmp87, _10
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	jmp	_ZdlPvm@PLT	#
+	.p2align 4,,10
+	.p2align 3
+.L9:
+# /usr/include/c++/13/bits/stl_vector.h:738:       }
+	ret	
+	.cfi_endproc
+.LFE5113:
+	.size	_ZNSt6vectorIhSaIhEED2Ev, .-_ZNSt6vectorIhSaIhEED2Ev
+	.weak	_ZNSt6vectorIhSaIhEED1Ev
+	.set	_ZNSt6vectorIhSaIhEED1Ev,_ZNSt6vectorIhSaIhEED2Ev
+	.section	.text._ZNSt6vectorIiSaIiEED2Ev,"axG",@progbits,_ZNSt6vectorIiSaIiEED5Ev,comdat
+	.align 2
+	.p2align 4
+	.weak	_ZNSt6vectorIiSaIiEED2Ev
+	.type	_ZNSt6vectorIiSaIiEED2Ev, @function
+_ZNSt6vectorIiSaIiEED2Ev:
+.LFB5137:
+	.cfi_startproc
+	endbr64	
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rax, QWORD PTR [rdi]	# _10, MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.71854._M_start
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	rax, rax	# _10
+	je	.L12	#,
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rsi, QWORD PTR 16[rdi]	# MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.71854._M_end_of_storage, MEM[(struct _Vector_base *)this_4(D)]._M_impl.D.71854._M_end_of_storage
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, rax	#, _10
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	sub	rsi, rax	# tmp87, _10
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	jmp	_ZdlPvm@PLT	#
+	.p2align 4,,10
+	.p2align 3
+.L12:
+# /usr/include/c++/13/bits/stl_vector.h:738:       }
+	ret	
+	.cfi_endproc
+.LFE5137:
+	.size	_ZNSt6vectorIiSaIiEED2Ev, .-_ZNSt6vectorIiSaIiEED2Ev
+	.weak	_ZNSt6vectorIiSaIiEED1Ev
+	.set	_ZNSt6vectorIiSaIiEED1Ev,_ZNSt6vectorIiSaIiEED2Ev
+	.section	.rodata._ZNSt6vectorIiSaIiEE7reserveEm.str1.1,"aMS",@progbits,1
+.LC0:
+	.string	"vector::reserve"
+	.section	.text._ZNSt6vectorIiSaIiEE7reserveEm,"axG",@progbits,_ZNSt6vectorIiSaIiEE7reserveEm,comdat
+	.align 2
+	.p2align 4
+	.weak	_ZNSt6vectorIiSaIiEE7reserveEm
+	.type	_ZNSt6vectorIiSaIiEE7reserveEm, @function
+_ZNSt6vectorIiSaIiEE7reserveEm:
+.LFB5145:
+	.cfi_startproc
+	endbr64	
+	push	r14	#
+	.cfi_def_cfa_offset 16
+	.cfi_offset 14, -16
+# /usr/include/c++/13/bits/vector.tcc:70:       if (__n > this->max_size())
+	mov	rax, rsi	# tmp124, __n
+	shr	rax, 61	# tmp124,
+# /usr/include/c++/13/bits/vector.tcc:67:     vector<_Tp, _Alloc>::
+	push	r13	#
+	.cfi_def_cfa_offset 24
+	.cfi_offset 13, -24
+	push	r12	#
+	.cfi_def_cfa_offset 32
+	.cfi_offset 12, -32
+	push	rbp	#
+	.cfi_def_cfa_offset 40
+	.cfi_offset 6, -40
+	push	rbx	#
+	.cfi_def_cfa_offset 48
+	.cfi_offset 3, -48
+# /usr/include/c++/13/bits/vector.tcc:70:       if (__n > this->max_size())
+	jne	.L24	#,
+# /usr/include/c++/13/bits/stl_vector.h:1080: 			 - this->_M_impl._M_start); }
+	mov	rdx, QWORD PTR [rdi]	# _19, MEM[(const struct vector *)this_15(D)].D.72515._M_impl.D.71854._M_start
+# /usr/include/c++/13/bits/stl_vector.h:1080: 			 - this->_M_impl._M_start); }
+	mov	rax, QWORD PTR 16[rdi]	# tmp109, MEM[(const struct vector *)this_15(D)].D.72515._M_impl.D.71854._M_end_of_storage
+	mov	rbx, rdi	# this, tmp121
+	sub	rax, rdx	# tmp109, _19
+	sar	rax, 2	# tmp112,
+# /usr/include/c++/13/bits/vector.tcc:72:       if (this->capacity() < __n)
+	cmp	rax, rsi	# tmp112, __n
+	jb	.L25	#,
+# /usr/include/c++/13/bits/vector.tcc:100:     }
+	pop	rbx	#
+	.cfi_remember_state
+	.cfi_def_cfa_offset 40
+	pop	rbp	#
+	.cfi_def_cfa_offset 32
+	pop	r12	#
+	.cfi_def_cfa_offset 24
+	pop	r13	#
+	.cfi_def_cfa_offset 16
+	pop	r14	#
+	.cfi_def_cfa_offset 8
+	ret	
+	.p2align 4,,10
+	.p2align 3
+.L25:
+	.cfi_restore_state
+# /usr/include/c++/13/bits/stl_vector.h:993:       { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+	mov	r13, QWORD PTR 8[rdi]	# _31, MEM[(const struct vector *)this_15(D)].D.72515._M_impl.D.71854._M_finish
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	lea	rbp, 0[0+rsi*4]	# _42,
+	mov	rdi, rbp	#, _42
+# /usr/include/c++/13/bits/stl_vector.h:993:       { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+	sub	r13, rdx	# _31, _19
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	call	_Znwm@PLT	#
+# /usr/include/c++/13/bits/vector.tcc:80: 	      _S_relocate(this->_M_impl._M_start, this->_M_impl._M_finish,
+	mov	r14, QWORD PTR [rbx]	# _3, this_15(D)->D.72515._M_impl.D.71854._M_start
+# /usr/include/c++/13/bits/stl_uninitialized.h:1118:       ptrdiff_t __count = __last - __first;
+	mov	rdx, QWORD PTR 8[rbx]	# _27, this_15(D)->D.72515._M_impl.D.71854._M_finish
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	r12, rax	# _43, tmp123
+# /usr/include/c++/13/bits/stl_uninitialized.h:1118:       ptrdiff_t __count = __last - __first;
+	sub	rdx, r14	# _27, _3
+# /usr/include/c++/13/bits/stl_uninitialized.h:1119:       if (__count > 0)
+	test	rdx, rdx	# _27
+	jg	.L26	#,
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	r14, r14	# _3
+	jne	.L27	#,
+.L18:
+# /usr/include/c++/13/bits/vector.tcc:97: 	  this->_M_impl._M_finish = __tmp + __old_size;
+	add	r13, r12	# tmp119, _43
+# /usr/include/c++/13/bits/vector.tcc:96: 	  this->_M_impl._M_start = __tmp;
+	vmovq	xmm1, r12	# _43, _43
+# /usr/include/c++/13/bits/vector.tcc:98: 	  this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	add	r12, rbp	# tmp120, _42
+	mov	QWORD PTR 16[rbx], r12	# this_15(D)->D.72515._M_impl.D.71854._M_end_of_storage, tmp120
+# /usr/include/c++/13/bits/vector.tcc:96: 	  this->_M_impl._M_start = __tmp;
+	vpinsrq	xmm0, xmm1, r13, 1	# tmp118, _43, tmp119
+	vmovdqu	XMMWORD PTR [rbx], xmm0	# MEM <vector(2) long unsigned int> [(int * *)this_15(D)], tmp118
+# /usr/include/c++/13/bits/vector.tcc:100:     }
+	pop	rbx	#
+	.cfi_remember_state
+	.cfi_def_cfa_offset 40
+	pop	rbp	#
+	.cfi_def_cfa_offset 32
+	pop	r12	#
+	.cfi_def_cfa_offset 24
+	pop	r13	#
+	.cfi_def_cfa_offset 16
+	pop	r14	#
+	.cfi_def_cfa_offset 8
+	ret	
+	.p2align 4,,10
+	.p2align 3
+.L26:
+	.cfi_restore_state
+# /usr/include/c++/13/bits/stl_uninitialized.h:1131: 	  __builtin_memmove(__result, __first, __count * sizeof(_Tp));
+	mov	rsi, r14	#, _3
+	mov	rdi, rax	#, _43
+	call	memmove@PLT	#
+# /usr/include/c++/13/bits/vector.tcc:95: 			- this->_M_impl._M_start);
+	mov	rsi, QWORD PTR 16[rbx]	# _11, this_15(D)->D.72515._M_impl.D.71854._M_end_of_storage
+	sub	rsi, r14	# _11, _3
+.L17:
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, r14	#, _3
+	call	_ZdlPvm@PLT	#
+	jmp	.L18	#
+	.p2align 4,,10
+	.p2align 3
+.L27:
+# /usr/include/c++/13/bits/vector.tcc:95: 			- this->_M_impl._M_start);
+	mov	rsi, QWORD PTR 16[rbx]	# _11, this_15(D)->D.72515._M_impl.D.71854._M_end_of_storage
+	sub	rsi, r14	# _11, _3
+	jmp	.L17	#
+.L24:
+# /usr/include/c++/13/bits/vector.tcc:71: 	__throw_length_error(__N("vector::reserve"));
+	lea	rdi, .LC0[rip]	# tmp108,
+	call	_ZSt20__throw_length_errorPKc@PLT	#
+	.cfi_endproc
+.LFE5145:
+	.size	_ZNSt6vectorIiSaIiEE7reserveEm, .-_ZNSt6vectorIiSaIiEE7reserveEm
+	.section	.rodata._ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_.str1.1,"aMS",@progbits,1
+.LC1:
+	.string	"vector::_M_realloc_insert"
+	.section	.text._ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_,"axG",@progbits,_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_,comdat
+	.align 2
+	.p2align 4
+	.weak	_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_
+	.type	_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_, @function
+_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_:
+.LFB5387:
+	.cfi_startproc
+	endbr64	
+	push	r15	#
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+# /usr/include/c++/13/bits/stl_vector.h:1898: 	if (max_size() - size() < __n)
+	movabs	rcx, 2305843009213693951	# tmp126,
+# /usr/include/c++/13/bits/vector.tcc:445:       vector<_Tp, _Alloc>::
+	push	r14	#
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	push	r13	#
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	push	r12	#
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	push	rbp	#
+	.cfi_def_cfa_offset 48
+	.cfi_offset 6, -48
+	push	rbx	#
+	.cfi_def_cfa_offset 56
+	.cfi_offset 3, -56
+	sub	rsp, 40	#,
+	.cfi_def_cfa_offset 96
+	mov	r12, QWORD PTR 8[rdi]	# _49, MEM[(int * *)this_19(D) + 8B]
+	mov	r13, QWORD PTR [rdi]	# _48, MEM[(int * *)this_19(D)]
+# /usr/include/c++/13/bits/stl_vector.h:993:       { return size_type(this->_M_impl._M_finish - this->_M_impl._M_start); }
+	mov	rax, r12	# tmp124, _49
+	sub	rax, r13	# tmp124, _48
+	sar	rax, 2	# tmp125,
+# /usr/include/c++/13/bits/stl_vector.h:1898: 	if (max_size() - size() < __n)
+	cmp	rax, rcx	# tmp125, tmp126
+	je	.L51	#,
+# /usr/include/c++/13/bits/stl_iterator.h:1337:     { return __lhs.base() - __rhs.base(); }
+	mov	r15, rsi	# _97, __position
+	mov	rbp, rdi	# this, tmp150
+	mov	r14, rsi	# __position, tmp151
+	sub	r15, r13	# _97, _48
+# /usr/include/c++/13/bits/stl_algobase.h:262:       if (__a < __b)
+	cmp	r13, r12	# _48, _49
+	je	.L52	#,
+# /usr/include/c++/13/bits/stl_vector.h:1901: 	const size_type __len = size() + (std::max)(size(), __n);
+	lea	rcx, [rax+rax]	# __len,
+# /usr/include/c++/13/bits/stl_vector.h:1902: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+	cmp	rcx, rax	# __len, tmp125
+	jb	.L43	#,
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	test	rcx, rcx	# __len
+	jne	.L53	#,
+	xor	ebx, ebx	# _83
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	xor	edi, edi	# iftmp.32_26
+.L34:
+# /usr/include/c++/13/bits/new_allocator.h:191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+	mov	eax, DWORD PTR [rdx]	# MEM[(const type &)__args#0_25(D)], MEM[(const type &)__args#0_25(D)]
+# /usr/include/c++/13/bits/vector.tcc:483: 	      ++__new_finish;
+	lea	rcx, 4[rdi+r15]	# _91,
+# /usr/include/c++/13/bits/stl_uninitialized.h:1118:       ptrdiff_t __count = __last - __first;
+	sub	r12, r14	# _92, __position
+	vmovq	xmm1, rdi	# iftmp.32_26, iftmp.32_26
+# /usr/include/c++/13/bits/new_allocator.h:191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+	mov	DWORD PTR [rdi+r15], eax	# *_3, MEM[(const type &)__args#0_25(D)]
+# /usr/include/c++/13/bits/stl_uninitialized.h:1133:       return __result + __count;
+	lea	rax, [rcx+r12]	# tmp135,
+	vpinsrq	xmm0, xmm1, rax, 1	# _55, iftmp.32_26, tmp135
+	vmovdqa	XMMWORD PTR [rsp], xmm0	# %sfp, _55
+# /usr/include/c++/13/bits/stl_uninitialized.h:1119:       if (__count > 0)
+	test	r15, r15	# _97
+	jg	.L54	#,
+	test	r12, r12	# _92
+	jle	.L38	#,
+# /usr/include/c++/13/bits/stl_uninitialized.h:1131: 	  __builtin_memmove(__result, __first, __count * sizeof(_Tp));
+	mov	rdx, r12	#, _92
+	mov	rsi, r14	#, __position
+	mov	rdi, rcx	#, _91
+	call	memcpy@PLT	#
+.L38:
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	r13, r13	# _48
+	jne	.L37	#,
+.L40:
+# /usr/include/c++/13/bits/vector.tcc:523:       this->_M_impl._M_end_of_storage = __new_start + __len;
+	mov	QWORD PTR 16[rbp], rbx	# this_19(D)->D.72515._M_impl.D.71854._M_end_of_storage, _83
+# /usr/include/c++/13/bits/vector.tcc:521:       this->_M_impl._M_start = __new_start;
+	vmovdqa	xmm2, XMMWORD PTR [rsp]	# _55, %sfp
+	vmovdqu	XMMWORD PTR 0[rbp], xmm2	# MEM <vector(2) long unsigned int> [(int * *)this_19(D)], _55
+# /usr/include/c++/13/bits/vector.tcc:524:     }
+	add	rsp, 40	#,
+	.cfi_remember_state
+	.cfi_def_cfa_offset 56
+	pop	rbx	#
+	.cfi_def_cfa_offset 48
+	pop	rbp	#
+	.cfi_def_cfa_offset 40
+	pop	r12	#
+	.cfi_def_cfa_offset 32
+	pop	r13	#
+	.cfi_def_cfa_offset 24
+	pop	r14	#
+	.cfi_def_cfa_offset 16
+	pop	r15	#
+	.cfi_def_cfa_offset 8
+	ret	
+	.p2align 4,,10
+	.p2align 3
+.L43:
+	.cfi_restore_state
+	movabs	rbx, 9223372036854775804	# prephitmp_61,
+.L33:
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	rdi, rbx	#, prephitmp_61
+	mov	QWORD PTR [rsp], rdx	# %sfp, __args#0
+	call	_Znwm@PLT	#
+	mov	rdx, QWORD PTR [rsp]	# __args#0, %sfp
+	mov	rdi, rax	# iftmp.32_26, tmp153
+# /usr/include/c++/13/bits/vector.tcc:523:       this->_M_impl._M_end_of_storage = __new_start + __len;
+	add	rbx, rax	# _83, iftmp.32_26
+	jmp	.L34	#
+	.p2align 4,,10
+	.p2align 3
+.L54:
+# /usr/include/c++/13/bits/stl_uninitialized.h:1131: 	  __builtin_memmove(__result, __first, __count * sizeof(_Tp));
+	mov	rdx, r15	#, _97
+	mov	rsi, r13	#, _48
+	mov	QWORD PTR 24[rsp], rcx	# %sfp, _91
+	call	memmove@PLT	#
+# /usr/include/c++/13/bits/stl_uninitialized.h:1119:       if (__count > 0)
+	test	r12, r12	# _92
+	jg	.L55	#,
+.L37:
+# /usr/include/c++/13/bits/vector.tcc:520: 		    this->_M_impl._M_end_of_storage - __old_start);
+	mov	rsi, QWORD PTR 16[rbp]	# _13, this_19(D)->D.72515._M_impl.D.71854._M_end_of_storage
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, r13	#, _48
+# /usr/include/c++/13/bits/vector.tcc:520: 		    this->_M_impl._M_end_of_storage - __old_start);
+	sub	rsi, r13	# _13, _48
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	call	_ZdlPvm@PLT	#
+	jmp	.L40	#
+	.p2align 4,,10
+	.p2align 3
+.L52:
+	add	rax, 1	# tmp128,
+	jc	.L43	#,
+# /usr/include/c++/13/bits/stl_vector.h:1902: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+	movabs	rcx, 2305843009213693951	# tmp157,
+	cmp	rax, rcx	# tmp128, tmp157
+	mov	rbx, rcx	# tmp157, tmp157
+	cmovbe	rbx, rax	# tmp128,, tmp157
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	sal	rbx, 2	# prephitmp_61,
+	jmp	.L33	#
+	.p2align 4,,10
+	.p2align 3
+.L55:
+# /usr/include/c++/13/bits/stl_uninitialized.h:1131: 	  __builtin_memmove(__result, __first, __count * sizeof(_Tp));
+	mov	rdi, QWORD PTR 24[rsp]	#, %sfp
+	mov	rsi, r14	#, __position
+	mov	rdx, r12	#, _92
+	call	memcpy@PLT	#
+# /usr/include/c++/13/bits/vector.tcc:520: 		    this->_M_impl._M_end_of_storage - __old_start);
+	mov	rsi, QWORD PTR 16[rbp]	# _13, this_19(D)->D.72515._M_impl.D.71854._M_end_of_storage
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, r13	#, _48
+# /usr/include/c++/13/bits/vector.tcc:520: 		    this->_M_impl._M_end_of_storage - __old_start);
+	sub	rsi, r13	# _13, _48
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	call	_ZdlPvm@PLT	#
+	jmp	.L40	#
+.L53:
+# /usr/include/c++/13/bits/stl_vector.h:1902: 	return (__len < size() || __len > max_size()) ? max_size() : __len;
+	movabs	rax, 2305843009213693951	# tmp156,
+	cmp	rcx, rax	# __len, tmp156
+	cmova	rcx, rax	# __len,, tmp130, tmp156
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	lea	rbx, 0[0+rcx*4]	# prephitmp_61,
+	jmp	.L33	#
+.L51:
+# /usr/include/c++/13/bits/stl_vector.h:1899: 	  __throw_length_error(__N(__s));
+	lea	rdi, .LC1[rip]	# tmp127,
+	call	_ZSt20__throw_length_errorPKc@PLT	#
+	.cfi_endproc
+.LFE5387:
+	.size	_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_, .-_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_
+	.section	.rodata._Z15bfs_levels_simdRK5Graphi.str1.8,"aMS",@progbits,1
+	.align 8
+.LC2:
+	.string	"cannot create std::vector larger than max_size()"
+	.section	.text._Z15bfs_levels_simdRK5Graphi,"axG",@progbits,_Z15bfs_levels_simdRK5Graphi,comdat
+	.p2align 4
+	.weak	_Z15bfs_levels_simdRK5Graphi
+	.type	_Z15bfs_levels_simdRK5Graphi, @function
+_Z15bfs_levels_simdRK5Graphi:
+.LFB3880:
+	.cfi_startproc
+	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+	.cfi_lsda 0x1b,.LLSDA3880
+	endbr64	
+	push	r15	#
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+	push	r14	#
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	push	r13	#
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	mov	r13, rdi	# <retval>, tmp267
+	push	r12	#
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	push	rbp	#
+	.cfi_def_cfa_offset 48
+	.cfi_offset 6, -48
+	push	rbx	#
+	.cfi_def_cfa_offset 56
+	.cfi_offset 3, -56
+	sub	rsp, 232	#,
+	.cfi_def_cfa_offset 288
+# src/bfs_levels_simd.hpp:8: inline std::vector<int> bfs_levels_simd(const Graph& graph, int start) {
+	mov	DWORD PTR 108[rsp], edx	# start, start
+	mov	rax, QWORD PTR fs:40	# tmp274, MEM[(<address-space-1> long unsigned int *)40B]
+	mov	QWORD PTR 216[rsp], rax	# D.106968, tmp274
+	xor	eax, eax	# tmp274
+# src/bfs_levels_simd.hpp:9:     std::vector<int> distance(graph.n, -1);
+	movsx	rax, DWORD PTR [rsi]	# _2, graph_30(D)->n
+# /usr/include/c++/13/bits/stl_vector.h:1909: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+	mov	rdi, rax	# tmp275, _2
+	shr	rdi, 61	# tmp275,
+	jne	.L123	#,
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vpxor	xmm0, xmm0, xmm0	# tmp191
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	mov	QWORD PTR 16[r13], 0	# MEM[(struct _Vector_impl_data *)distance_31(D)]._M_end_of_storage,
+	mov	r12, rsi	# graph, tmp268
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vmovdqu	XMMWORD PTR 0[r13], xmm0	# MEM <vector(2) long unsigned int> [(int * *)distance_31(D)], tmp191
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	test	rax, rax	# _2
+	je	.L124	#,
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	lea	rbx, 0[0+rax*4]	# _136,
+	mov	rdi, rbx	#, _136
+.LEHB0:
+	call	_Znwm@PLT	#
+.LEHE0:
+# /usr/include/c++/13/bits/stl_algobase.h:931: 	*__first = __tmp;
+	mov	rdx, rbx	#, _136
+	mov	esi, 255	#,
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	lea	rbp, [rax+rbx]	# _52,
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 0[r13], rax	# MEM[(struct _Vector_base *)distance_31(D)]._M_impl.D.71854._M_start, tmp192
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	rdi, rax	# tmp192, tmp269
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 16[r13], rbp	# MEM[(struct _Vector_base *)distance_31(D)]._M_impl.D.71854._M_end_of_storage, _52
+# /usr/include/c++/13/bits/stl_algobase.h:931: 	*__first = __tmp;
+	call	memset@PLT	#
+# src/bfs_levels_simd.hpp:11:     std::vector<std::uint8_t> candidates(graph.n, 0);
+	movsx	rdi, DWORD PTR [r12]	#, graph_30(D)->n
+# /usr/include/c++/13/bits/stl_vector.h:1909: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+	vpxor	xmm0, xmm0, xmm0	# tmp191
+# /usr/include/c++/13/bits/stl_vector.h:1706: 	this->_M_impl._M_finish =
+	mov	QWORD PTR 8[r13], rbp	# distance_31(D)->D.72515._M_impl.D.71854._M_finish, _52
+# /usr/include/c++/13/bits/stl_vector.h:1909: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+	test	edi, edi	# pretmp_223
+# src/bfs_levels_simd.hpp:11:     std::vector<std::uint8_t> candidates(graph.n, 0);
+	mov	QWORD PTR 88[rsp], rdi	# %sfp, _202
+# /usr/include/c++/13/bits/stl_vector.h:1909: 	if (__n > _S_max_size(_Tp_alloc_type(__a)))
+	js	.L125	#,
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	mov	r15, QWORD PTR 88[rsp]	# _202, %sfp
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vmovdqu	XMMWORD PTR 136[rsp], xmm0	# MEM <vector(2) long unsigned int> [(unsigned char * *)&candidates + 8B], tmp191
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	test	r15, r15	# _202
+	je	.L60	#,
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	rdi, r15	#, _202
+.LEHB1:
+	call	_Znwm@PLT	#
+.LEHE1:
+	mov	rbx, rax	# iftmp.14_93, tmp270
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 128[rsp], rax	# MEM[(struct _Vector_base *)&candidates]._M_impl.D.66103._M_start, iftmp.14_93
+# /usr/include/c++/13/bits/stl_algobase.h:951: 	__builtin_memset(__first, static_cast<unsigned char>(__tmp), __len);
+	xor	esi, esi	#
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	lea	rax, [rax+r15]	# _154,
+	mov	rdx, r15	# _202, _202
+# /usr/include/c++/13/bits/stl_algobase.h:951: 	__builtin_memset(__first, static_cast<unsigned char>(__tmp), __len);
+	mov	rdi, rbx	#, iftmp.14_93
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 64[rsp], rax	# %sfp, _154
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 144[rsp], rax	# MEM[(struct _Vector_base *)&candidates]._M_impl.D.66103._M_end_of_storage, _154
+# /usr/include/c++/13/bits/stl_algobase.h:951: 	__builtin_memset(__first, static_cast<unsigned char>(__tmp), __len);
+	call	memset@PLT	#
+# src/bfs_levels_simd.hpp:16:     frontier.reserve(graph.n);
+	movsx	rsi, DWORD PTR [r12]	# prephitmp_129, graph_30(D)->n
+.L63:
+# /usr/include/c++/13/bits/stl_vector.h:1706: 	this->_M_impl._M_finish =
+	mov	rax, QWORD PTR 64[rsp]	# _154, %sfp
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vpxor	xmm0, xmm0, xmm0	# tmp202
+# src/bfs_levels_simd.hpp:16:     frontier.reserve(graph.n);
+	lea	rdi, 160[rsp]	# tmp261,
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	mov	QWORD PTR 176[rsp], 0	# MEM[(struct _Vector_impl_data *)&frontier]._M_end_of_storage,
+	mov	QWORD PTR 208[rsp], 0	# MEM[(struct _Vector_impl_data *)&next]._M_end_of_storage,
+# /usr/include/c++/13/bits/stl_vector.h:1706: 	this->_M_impl._M_finish =
+	mov	QWORD PTR 136[rsp], rax	# candidates.D.66764._M_impl.D.66103._M_finish, _154
+	lea	rax, 192[rsp]	# tmp263,
+# src/bfs_levels_simd.hpp:16:     frontier.reserve(graph.n);
+	mov	QWORD PTR 96[rsp], rdi	# %sfp, tmp261
+	mov	QWORD PTR 80[rsp], rax	# %sfp, tmp263
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vmovdqa	XMMWORD PTR 160[rsp], xmm0	# MEM <vector(2) long unsigned int> [(int * *)&frontier], tmp202
+	vmovdqa	XMMWORD PTR 192[rsp], xmm0	# MEM <vector(2) long unsigned int> [(int * *)&next], tmp202
+.LEHB2:
+# src/bfs_levels_simd.hpp:16:     frontier.reserve(graph.n);
+	call	_ZNSt6vectorIiSaIiEE7reserveEm	#
+# src/bfs_levels_simd.hpp:17:     next.reserve(graph.n);
+	lea	rax, 192[rsp]	# tmp263,
+	movsx	rsi, DWORD PTR [r12]	# graph_30(D)->n, graph_30(D)->n
+	mov	rdi, rax	#, tmp263
+	mov	QWORD PTR 80[rsp], rax	# %sfp, tmp263
+	call	_ZNSt6vectorIiSaIiEE7reserveEm	#
+# src/bfs_levels_simd.hpp:19:     distance[start] = 0;
+	movsx	rcx, DWORD PTR 108[rsp]	#, start
+# src/bfs_levels_simd.hpp:19:     distance[start] = 0;
+	mov	rdx, QWORD PTR 0[r13]	# distance_31(D)->D.72515._M_impl.D.71854._M_start, distance_31(D)->D.72515._M_impl.D.71854._M_start
+# /usr/include/c++/13/bits/stl_vector.h:1283: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+	mov	rsi, QWORD PTR 168[rsp]	# _161, frontier.D.72515._M_impl.D.71854._M_finish
+# src/bfs_levels_simd.hpp:19:     distance[start] = 0;
+	mov	DWORD PTR [rdx+rcx*4], 0	# *_58,
+# /usr/include/c++/13/bits/stl_vector.h:1283: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+	cmp	rsi, QWORD PTR 176[rsp]	# _161, frontier.D.72515._M_impl.D.71854._M_end_of_storage
+	je	.L64	#,
+# /usr/include/c++/13/bits/stl_vector.h:1288: 	    ++this->_M_impl._M_finish;
+	lea	rbp, 4[rsi]	# prephitmp_94,
+# /usr/include/c++/13/bits/new_allocator.h:191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+	mov	DWORD PTR [rsi], ecx	# *_161, start.21_9
+# /usr/include/c++/13/bits/stl_vector.h:1288: 	    ++this->_M_impl._M_finish;
+	mov	QWORD PTR 168[rsp], rbp	# frontier.D.72515._M_impl.D.71854._M_finish, prephitmp_94
+.L67:
+# /usr/include/c++/13/bits/stl_iterator.h:1077:       : _M_current(__i) { }
+	mov	rax, QWORD PTR 160[rsp]	# prephitmp_112, MEM[(const int * const &)&frontier]
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rdi, QWORD PTR 208[rsp]	# prephitmp_123, MEM[(struct _Vector_base *)&next]._M_impl.D.71854._M_end_of_storage
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	r8, QWORD PTR 192[rsp]	# prephitmp_221, MEM[(struct _Vector_base *)&next]._M_impl.D.71854._M_start
+# /usr/include/c++/13/bits/stl_iterator.h:1077:       : _M_current(__i) { }
+	mov	QWORD PTR 8[rsp], rax	# %sfp, prephitmp_112
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	QWORD PTR 16[rsp], rdi	# %sfp, prephitmp_123
+# src/bfs_levels_simd.hpp:24:     while (!frontier.empty()) {
+	cmp	rbp, rax	# prephitmp_94, prephitmp_112
+	je	.L65	#,
+# /usr/include/c++/13/bits/stl_algobase.h:931: 	*__first = __tmp;
+	mov	rax, QWORD PTR 64[rsp]	# tmp266, %sfp
+# /usr/include/c++/13/bits/stl_vector.h:1935: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+	mov	r15, QWORD PTR 200[rsp]	# prephitmp_152, next.D.72515._M_impl.D.71854._M_finish
+	mov	DWORD PTR 104[rsp], 0	# %sfp,
+# /usr/include/c++/13/bits/stl_algobase.h:931: 	*__first = __tmp;
+	sub	rax, rbx	# tmp266, iftmp.14_93
+	mov	QWORD PTR 72[rsp], rax	# %sfp, tmp266
+	.p2align 4,,10
+	.p2align 3
+.L66:
+	vmovq	xmm4, QWORD PTR 8[rsp]	# prephitmp_112, %sfp
+# /usr/include/c++/13/bits/stl_algobase.h:930:       for (; __first != __last; ++__first)
+	mov	rax, QWORD PTR 64[rsp]	# _154, %sfp
+	vpinsrq	xmm3, xmm4, rbp, 1	# _69, prephitmp_112, prephitmp_94
+	vmovdqa	XMMWORD PTR 48[rsp], xmm3	# %sfp, _69
+	cmp	rbx, rax	# iftmp.14_93, _154
+	je	.L88	#,
+# /usr/include/c++/13/bits/stl_algobase.h:931: 	*__first = __tmp;
+	mov	rdx, QWORD PTR 72[rsp]	#, %sfp
+	xor	esi, esi	#
+	mov	rdi, rbx	#, iftmp.14_93
+	mov	QWORD PTR 24[rsp], r8	# %sfp, prephitmp_221
+	call	memset@PLT	#
+	mov	r8, QWORD PTR 24[rsp]	# prephitmp_221, %sfp
+.L88:
+# src/bfs_levels_simd.hpp:28:         for (int u : frontier) {
+	mov	rax, QWORD PTR 8[rsp]	# prephitmp_112, %sfp
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	mov	ecx, DWORD PTR [r12]	# pretmp_36, graph_30(D)->n
+# src/bfs_levels_simd.hpp:28:         for (int u : frontier) {
+	cmp	rbp, rax	# prephitmp_94, prephitmp_112
+	je	.L74	#,
+	mov	edi, ecx	# bnd.376, pretmp_36
+	mov	r11d, ecx	# _97, pretmp_36
+# /usr/include/c++/13/bits/stl_vector.h:1266:       { return _M_data_ptr(this->_M_impl._M_start); }
+	mov	r10, QWORD PTR 8[r12]	# _80, MEM[(const struct vector *)graph_30(D) + 8B].D.66764._M_impl.D.66103._M_start
+	mov	r9, QWORD PTR 8[rsp]	# ivtmp.443, %sfp
+	shr	edi, 4	#,
+# src/graph.hpp:22:         return adjacency.data() + static_cast<std::size_t>(u) * n;
+	movsx	r14, ecx	# _83, pretmp_36
+	and	r11d, -16	# _97,
+	sal	rdi, 4	# _237,
+.L73:
+	test	ecx, ecx	# pretmp_36
+	jle	.L71	#,
+# src/graph.hpp:22:         return adjacency.data() + static_cast<std::size_t>(u) * n;
+	movsx	rsi, DWORD PTR [r9]	# MEM[(int &)_214], MEM[(int &)_214]
+	lea	eax, -1[rcx]	# tmp262,
+	mov	QWORD PTR 40[rsp], r12	# %sfp, graph
+	mov	r12d, eax	# tmp262, tmp262
+	mov	QWORD PTR 24[rsp], r15	# %sfp, prephitmp_152
+# src/graph.hpp:22:         return adjacency.data() + static_cast<std::size_t>(u) * n;
+	imul	rsi, r14	# _143, _83
+	mov	QWORD PTR 32[rsp], r8	# %sfp, prephitmp_221
+	cmp	r12d, 14	# tmp262,
+	jbe	.L96	#,
+	.p2align 4,,10
+	.p2align 3
+.L126:
+	lea	rdx, [r10+rsi]	# tmp260,
+# /usr/include/c++/13/bits/stl_algobase.h:1124: 	return __first;
+	xor	eax, eax	# ivtmp.434
+	.p2align 4,,10
+	.p2align 3
+.L76:
+# src/bfs_levels_simd.hpp:33:                 candidates[v] |= row[v];
+	vmovdqu8	xmm2, XMMWORD PTR [rbx+rax]	# tmp350, MEM <vector(16) unsigned char> [(value_type &)iftmp.14_93 + ivtmp.434_104 * 1]
+	vpor	xmm0, xmm2, XMMWORD PTR [rdx+rax]	# vect__69.385, tmp350, MEM <const vector(16) unsigned char> [(const uint8_t *)vectp.383_6 + ivtmp.434_104 * 1]
+	vmovdqu8	XMMWORD PTR [rbx+rax], xmm0	# MEM <vector(16) unsigned char> [(value_type &)iftmp.14_93 + ivtmp.434_104 * 1], vect__69.385
+	add	rax, 16	# ivtmp.434,
+	cmp	rax, rdi	# ivtmp.434, _237
+	jne	.L76	#,
+	cmp	r11d, ecx	# _97, pretmp_36
+	je	.L78	#,
+	mov	edx, r11d	#, _97
+	mov	eax, r11d	# tmp.391, _97
+.L75:
+	mov	r8d, ecx	# niters.388, pretmp_36
+	sub	r8d, edx	# niters.388, _17
+	lea	r15d, -1[r8]	# tmp227,
+	cmp	r15d, 6	# tmp227,
+	jbe	.L79	#,
+	lea	r15, [rbx+rdx]	# vectp_iftmp.393,
+# src/bfs_levels_simd.hpp:33:                 candidates[v] |= row[v];
+	add	rdx, r10	# tmp228, _80
+	vmovq	xmm0, QWORD PTR [rdx+rsi]	# vect__253.397, MEM <const vector(8) unsigned char> [(const uint8_t *)vectp.396_267]
+# src/bfs_levels_simd.hpp:33:                 candidates[v] |= row[v];
+	vmovq	xmm1, QWORD PTR [r15]	# vect__225.394, MEM <vector(8) unsigned char> [(value_type &)vectp_iftmp.393_61]
+	mov	edx, r8d	# niters_vector_mult_vf.390, niters.388
+	and	edx, -8	# niters_vector_mult_vf.390,
+	vpor	xmm0, xmm0, xmm1	# vect__111.398, vect__253.397, vect__225.394
+	add	eax, edx	# tmp.391, niters_vector_mult_vf.390
+	and	r8d, 7	# niters.388,
+	vmovq	QWORD PTR [r15], xmm0	# MEM <vector(8) unsigned char> [(value_type &)vectp_iftmp.393_61], vect__111.398
+	je	.L78	#,
+.L79:
+	cdqe
+	lea	rdx, [r10+rsi]	# tmp260,
+	.p2align 4,,10
+	.p2align 3
+.L81:
+	movzx	esi, BYTE PTR [rdx+rax]	# MEM[(const uint8_t *)_108 + ivtmp.426_116 * 1], MEM[(const uint8_t *)_108 + ivtmp.426_116 * 1]
+	or	BYTE PTR [rbx+rax], sil	# MEM[(value_type &)iftmp.14_93 + ivtmp.426_116 * 1], MEM[(const uint8_t *)_108 + ivtmp.426_116 * 1]
+	inc	rax	# ivtmp.426
+	cmp	ecx, eax	# pretmp_36, ivtmp.426
+	jg	.L81	#,
+.L78:
+# src/bfs_levels_simd.hpp:28:         for (int u : frontier) {
+	add	r9, 4	# ivtmp.443,
+	cmp	r9, rbp	# ivtmp.443, prephitmp_94
+	je	.L119	#,
+# src/graph.hpp:22:         return adjacency.data() + static_cast<std::size_t>(u) * n;
+	movsx	rsi, DWORD PTR [r9]	# MEM[(int &)_240], MEM[(int &)_240]
+# src/graph.hpp:22:         return adjacency.data() + static_cast<std::size_t>(u) * n;
+	imul	rsi, r14	# _143, _83
+	cmp	r12d, 14	# tmp262,
+	ja	.L126	#,
+.L96:
+# src/bfs_levels_simd.hpp:33:                 candidates[v] |= row[v];
+	xor	edx, edx	#
+	xor	eax, eax	# tmp.391
+	jmp	.L75	#
+	.p2align 4,,10
+	.p2align 3
+.L71:
+# src/bfs_levels_simd.hpp:28:         for (int u : frontier) {
+	add	r9, 4	# ivtmp.443,
+	cmp	rbp, r9	# prephitmp_94, ivtmp.443
+	jne	.L73	#,
+	.p2align 4,,10
+	.p2align 3
+.L74:
+# /usr/include/c++/13/bits/stl_vector.h:1935: 	if (size_type __n = this->_M_impl._M_finish - __pos)
+	cmp	r15, r8	# prephitmp_152, prephitmp_221
+	je	.L70	#,
+# /usr/include/c++/13/bits/stl_vector.h:1939: 	    this->_M_impl._M_finish = __pos;
+	mov	QWORD PTR 200[rsp], r8	# next.D.72515._M_impl.D.71854._M_finish, prephitmp_221
+.L70:
+# src/bfs_levels_simd.hpp:48:         ++level;
+	inc	DWORD PTR 104[rsp]	# %sfp
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	mov	DWORD PTR 124[rsp], 0	# v,
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	test	ecx, ecx	# pretmp_36
+	jle	.L82	#,
+	xor	r14d, r14d	# ivtmp.417
+	.p2align 4,,10
+	.p2align 3
+.L85:
+# src/bfs_levels_simd.hpp:41:             if (candidates[v] != 0 && distance[v] == -1) {
+	cmp	BYTE PTR [rbx+r14], 0	# MEM[(value_type &)iftmp.14_93 + ivtmp.417_270 * 1],
+	mov	r15d, r14d	# _145, ivtmp.417
+	je	.L83	#,
+# /usr/include/c++/13/bits/stl_vector.h:1129: 	return *(this->_M_impl._M_start + __n);
+	mov	rax, QWORD PTR 0[r13]	# distance_31(D)->D.72515._M_impl.D.71854._M_start, distance_31(D)->D.72515._M_impl.D.71854._M_start
+	lea	rax, [rax+r14*4]	# _92,
+# src/bfs_levels_simd.hpp:41:             if (candidates[v] != 0 && distance[v] == -1) {
+	cmp	DWORD PTR [rax], -1	# *_92,
+	je	.L127	#,
+.L83:
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	inc	r15d	# tmp241
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	inc	r14	# ivtmp.417
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	mov	DWORD PTR 124[rsp], r15d	# v, tmp241
+# src/bfs_levels_simd.hpp:40:         for (int v = 0; v < graph.n; ++v) {
+	cmp	DWORD PTR [r12], r14d	# graph_30(D)->n, ivtmp.417
+	jg	.L85	#,
+# /usr/include/c++/13/bits/stl_vector.h:115: 	  _M_start = __x._M_start;
+	mov	rax, QWORD PTR 192[rsp]	# pretmp_144, MEM[(const struct _Vector_impl_data &)&next]._M_start
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	rdx, QWORD PTR 176[rsp]	# prephitmp_176, MEM[(const struct _Vector_impl_data &)&frontier]._M_end_of_storage
+	mov	r15, rbp	# prephitmp_152, prephitmp_94
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	rdi, QWORD PTR 16[rsp]	# prephitmp_123, %sfp
+# /usr/include/c++/13/bits/stl_vector.h:115: 	  _M_start = __x._M_start;
+	vmovdqa	xmm6, XMMWORD PTR 48[rsp]	# _69, %sfp
+	vmovq	xmm5, rax	# pretmp_144, pretmp_144
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	QWORD PTR 208[rsp], rdx	# MEM[(struct _Vector_impl_data *)&next]._M_end_of_storage, prephitmp_176
+# /usr/include/c++/13/bits/stl_vector.h:115: 	  _M_start = __x._M_start;
+	vpinsrq	xmm0, xmm5, r8, 1	# tmp242, pretmp_144, prephitmp_221
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	QWORD PTR 176[rsp], rdi	# MEM[(struct _Vector_impl_data *)&frontier]._M_end_of_storage, prephitmp_123
+# /usr/include/c++/13/bits/stl_vector.h:115: 	  _M_start = __x._M_start;
+	vmovdqa	XMMWORD PTR 160[rsp], xmm0	# MEM <vector(2) long unsigned int> [(int * *)&frontier], tmp242
+	vmovdqa	XMMWORD PTR 192[rsp], xmm6	# MEM <vector(2) long unsigned int> [(int * *)&next], _69
+# src/bfs_levels_simd.hpp:24:     while (!frontier.empty()) {
+	cmp	rax, r8	# pretmp_144, prephitmp_221
+	je	.L86	#,
+	mov	rbp, r8	# prephitmp_94, prephitmp_221
+	mov	QWORD PTR 16[rsp], rdx	# %sfp, prephitmp_176
+	mov	r8, QWORD PTR 8[rsp]	# prephitmp_221, %sfp
+	mov	QWORD PTR 8[rsp], rax	# %sfp, pretmp_144
+	jmp	.L66	#
+	.p2align 4,,10
+	.p2align 3
+.L127:
+# src/bfs_levels_simd.hpp:42:                 distance[v] = level + 1;
+	mov	edi, DWORD PTR 104[rsp]	# level, %sfp
+	mov	DWORD PTR [rax], edi	# *_92, level
+# /usr/include/c++/13/bits/stl_vector.h:1283: 	if (this->_M_impl._M_finish != this->_M_impl._M_end_of_storage)
+	cmp	QWORD PTR 16[rsp], r8	# %sfp, prephitmp_221
+	je	.L84	#,
+# /usr/include/c++/13/bits/new_allocator.h:191: 	{ ::new((void *)__p) _Up(std::forward<_Args>(__args)...); }
+	mov	DWORD PTR [r8], r14d	# *prephitmp_221, ivtmp.417
+# /usr/include/c++/13/bits/stl_vector.h:1288: 	    ++this->_M_impl._M_finish;
+	add	r8, 4	# prephitmp_221,
+	mov	QWORD PTR 200[rsp], r8	# next.D.72515._M_impl.D.71854._M_finish, prephitmp_221
+	jmp	.L83	#
+	.p2align 4,,10
+	.p2align 3
+.L119:
+	mov	r15, QWORD PTR 24[rsp]	# prephitmp_152, %sfp
+	mov	r8, QWORD PTR 32[rsp]	# prephitmp_221, %sfp
+	mov	r12, QWORD PTR 40[rsp]	# graph, %sfp
+	jmp	.L74	#
+.L84:
+# /usr/include/c++/13/bits/stl_vector.h:1292: 	  _M_realloc_insert(end(), __x);
+	mov	rsi, QWORD PTR 16[rsp]	#, %sfp
+	mov	rdi, QWORD PTR 80[rsp]	#, %sfp
+	lea	rdx, 124[rsp]	# tmp239,
+	call	_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_	#
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	rax, QWORD PTR 208[rsp]	# prephitmp_123, MEM[(const struct _Vector_impl_data &)&next]._M_end_of_storage
+# /usr/include/c++/13/bits/stl_vector.h:116: 	  _M_finish = __x._M_finish;
+	mov	r8, QWORD PTR 200[rsp]	# prephitmp_221, MEM[(const struct _Vector_impl_data &)&next]._M_finish
+# /usr/include/c++/13/bits/stl_vector.h:117: 	  _M_end_of_storage = __x._M_end_of_storage;
+	mov	QWORD PTR 16[rsp], rax	# %sfp, prephitmp_123
+	jmp	.L83	#
+.L82:
+	mov	rdx, QWORD PTR 176[rsp]	# prephitmp_176, MEM[(const struct _Vector_impl_data &)&frontier]._M_end_of_storage
+.L86:
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	mov	rax, QWORD PTR 8[rsp]	# prephitmp_112, %sfp
+	test	rax, rax	# prephitmp_112
+	je	.L89	#,
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rsi, rdx	# prephitmp_176, prephitmp_176
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, rax	#, prephitmp_112
+	mov	QWORD PTR 8[rsp], r8	# %sfp, prephitmp_221
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	sub	rsi, rax	# prephitmp_176, prephitmp_112
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	call	_ZdlPvm@PLT	#
+	mov	r8, QWORD PTR 8[rsp]	# prephitmp_221, %sfp
+.L89:
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	r8, r8	# prephitmp_221
+	je	.L90	#,
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rsi, QWORD PTR 16[rsp]	# prephitmp_123, %sfp
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rdi, r8	#, prephitmp_221
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	sub	rsi, r8	# prephitmp_123, prephitmp_221
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	call	_ZdlPvm@PLT	#
+.L90:
+# /usr/include/c++/13/bits/stl_vector.h:389: 	if (__p)
+	test	rbx, rbx	# iftmp.14_93
+	je	.L56	#,
+# /usr/include/c++/13/bits/new_allocator.h:172: 	_GLIBCXX_OPERATOR_DELETE(_GLIBCXX_SIZED_DEALLOC(__p, __n));
+	mov	rsi, QWORD PTR 88[rsp]	#, %sfp
+	mov	rdi, rbx	#, iftmp.14_93
+	call	_ZdlPvm@PLT	#
+.L56:
+# src/bfs_levels_simd.hpp:52: }
+	mov	rax, QWORD PTR 216[rsp]	# tmp279, D.106968
+	sub	rax, QWORD PTR fs:40	# tmp279, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L122	#,
+	add	rsp, 232	#,
+	.cfi_remember_state
+	.cfi_def_cfa_offset 56
+	mov	rax, r13	#, <retval>
+	pop	rbx	#
+	.cfi_def_cfa_offset 48
+	pop	rbp	#
+	.cfi_def_cfa_offset 40
+	pop	r12	#
+	.cfi_def_cfa_offset 32
+	pop	r13	#
+	.cfi_def_cfa_offset 24
+	pop	r14	#
+	.cfi_def_cfa_offset 16
+	pop	r15	#
+	.cfi_def_cfa_offset 8
+	ret	
+.L124:
+	.cfi_restore_state
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 0[r13], 0	# MEM[(struct _Vector_base *)distance_31(D)]._M_impl.D.71854._M_start,
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 16[r13], 0	# MEM[(struct _Vector_base *)distance_31(D)]._M_impl.D.71854._M_end_of_storage,
+# /usr/include/c++/13/bits/stl_vector.h:1706: 	this->_M_impl._M_finish =
+	mov	QWORD PTR 8[r13], 0	# distance_31(D)->D.72515._M_impl.D.71854._M_finish,
+.L60:
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 128[rsp], 0	# MEM[(struct _Vector_base *)&candidates]._M_impl.D.66103._M_start,
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	xor	esi, esi	# prephitmp_129
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	xor	ebx, ebx	# iftmp.14_93
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 144[rsp], 0	# MEM[(struct _Vector_base *)&candidates]._M_impl.D.66103._M_end_of_storage,
+	mov	QWORD PTR 88[rsp], 0	# %sfp,
+# /usr/include/c++/13/bits/stl_algobase.h:1124: 	return __first;
+	mov	QWORD PTR 64[rsp], 0	# %sfp,
+	jmp	.L63	#
+.L64:
+# /usr/include/c++/13/bits/stl_vector.h:1292: 	  _M_realloc_insert(end(), __x);
+	mov	rdi, QWORD PTR 96[rsp]	#, %sfp
+	lea	rdx, 108[rsp]	# tmp210,
+	call	_ZNSt6vectorIiSaIiEE17_M_realloc_insertIJRKiEEEvN9__gnu_cxx17__normal_iteratorIPiS1_EEDpOT_	#
+.LEHE2:
+# /usr/include/c++/13/bits/stl_iterator.h:1077:       : _M_current(__i) { }
+	mov	rbp, QWORD PTR 168[rsp]	# prephitmp_94, MEM[(const int * const &)&frontier + 8]
+	jmp	.L67	#
+.L65:
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	rax, QWORD PTR 176[rsp]	# prephitmp_123, MEM[(struct _Vector_base *)&frontier]._M_impl.D.71854._M_end_of_storage
+	mov	rdx, QWORD PTR 16[rsp]	# prephitmp_176, %sfp
+	mov	QWORD PTR 16[rsp], rax	# %sfp, prephitmp_123
+	mov	rax, r8	# prephitmp_221, prephitmp_221
+# /usr/include/c++/13/bits/stl_iterator.h:1077:       : _M_current(__i) { }
+	mov	r8, QWORD PTR 8[rsp]	# prephitmp_221, %sfp
+# /usr/include/c++/13/bits/stl_vector.h:370: 		      _M_impl._M_end_of_storage - _M_impl._M_start);
+	mov	QWORD PTR 8[rsp], rax	# %sfp, prephitmp_221
+	jmp	.L86	#
+.L125:
+# /usr/include/c++/13/bits/stl_vector.h:1910: 	  __throw_length_error(
+	mov	rax, QWORD PTR 216[rsp]	# tmp277, D.106968
+	sub	rax, QWORD PTR fs:40	# tmp277, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L122	#,
+	lea	rdi, .LC2[rip]	# tmp194,
+.LEHB3:
+	call	_ZSt20__throw_length_errorPKc@PLT	#
+.LEHE3:
+.L123:
+	mov	rax, QWORD PTR 216[rsp]	# tmp276, D.106968
+	sub	rax, QWORD PTR fs:40	# tmp276, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L122	#,
+	lea	rdi, .LC2[rip]	# tmp190,
+.LEHB4:
+	call	_ZSt20__throw_length_errorPKc@PLT	#
+.L92:
+# src/bfs_levels_simd.hpp:52: }
+	mov	rdi, QWORD PTR 80[rsp]	#, %sfp
+	vzeroupper
+	call	_ZNSt6vectorIiSaIiEED1Ev	#
+	mov	rdi, QWORD PTR 96[rsp]	#, %sfp
+	call	_ZNSt6vectorIiSaIiEED1Ev	#
+	lea	rdi, 128[rsp]	# tmp255,
+	call	_ZNSt6vectorIhSaIhEED1Ev	#
+.L93:
+	mov	rdi, r13	#, <retval>
+	vzeroupper
+	call	_ZNSt6vectorIiSaIiEED1Ev	#
+	mov	rax, QWORD PTR 216[rsp]	# tmp278, D.106968
+	sub	rax, QWORD PTR fs:40	# tmp278, MEM[(<address-space-1> long unsigned int *)40B]
+	je	.L94	#,
+.L122:
+	call	__stack_chk_fail@PLT	#
+.L97:
+	endbr64	
+	mov	rbx, rax	# tmp256, tmp272
+	jmp	.L93	#
+.L98:
+	endbr64	
+	mov	rbx, rax	# tmp249, tmp271
+	jmp	.L92	#
+.L94:
+	mov	rdi, rbx	#, tmp256
+	call	_Unwind_Resume@PLT	#
+.LEHE4:
+	.cfi_endproc
+.LFE3880:
+	.globl	__gxx_personality_v0
+	.section	.gcc_except_table._Z15bfs_levels_simdRK5Graphi,"aG",@progbits,_Z15bfs_levels_simdRK5Graphi,comdat
+.LLSDA3880:
+	.byte	0xff
+	.byte	0xff
+	.byte	0x1
+	.uleb128 .LLSDACSE3880-.LLSDACSB3880
+.LLSDACSB3880:
+	.uleb128 .LEHB0-.LFB3880
+	.uleb128 .LEHE0-.LEHB0
+	.uleb128 0
+	.uleb128 0
+	.uleb128 .LEHB1-.LFB3880
+	.uleb128 .LEHE1-.LEHB1
+	.uleb128 .L97-.LFB3880
+	.uleb128 0
+	.uleb128 .LEHB2-.LFB3880
+	.uleb128 .LEHE2-.LEHB2
+	.uleb128 .L98-.LFB3880
+	.uleb128 0
+	.uleb128 .LEHB3-.LFB3880
+	.uleb128 .LEHE3-.LEHB3
+	.uleb128 .L97-.LFB3880
+	.uleb128 0
+	.uleb128 .LEHB4-.LFB3880
+	.uleb128 .LEHE4-.LEHB4
+	.uleb128 0
+	.uleb128 0
+.LLSDACSE3880:
+	.section	.text._Z15bfs_levels_simdRK5Graphi,"axG",@progbits,_Z15bfs_levels_simdRK5Graphi,comdat
+	.size	_Z15bfs_levels_simdRK5Graphi, .-_Z15bfs_levels_simdRK5Graphi
+	.section	.text._ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv,"axG",@progbits,_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv,comdat
+	.align 2
+	.p2align 4
+	.weak	_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv
+	.type	_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv, @function
+_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv:
+.LFB5691:
+	.cfi_startproc
+	endbr64	
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	mov	rdx, -2147483648	# tmp143,
+# /usr/include/c++/13/bits/random.tcc:397:     mersenne_twister_engine<_UIntType, __w, __n, __m, __r, __a, __u, __d,
+	mov	rcx, rdi	# this, tmp207
+	lea	rsi, 1808[rdi]	# _8,
+	mov	rax, rdi	# ivtmp.511, this
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	vpbroadcastq	xmm5, rdx	# tmp142, tmp143
+# /usr/include/c++/13/bits/random.tcc:407: 			   | (_M_x[__k + 1] & __lower_mask));
+	mov	edx, 2147483647	# tmp148,
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	vpxor	xmm6, xmm6, xmm6	# tmp157
+# /usr/include/c++/13/bits/random.tcc:407: 			   | (_M_x[__k + 1] & __lower_mask));
+	vpbroadcastq	xmm4, rdx	# tmp147, tmp148
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	mov	edx, 1	# tmp155,
+	vpbroadcastq	xmm3, rdx	# tmp154, tmp155
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	mov	edx, 2567483615	# tmp161,
+	vpbroadcastq	xmm2, rdx	# tmp160, tmp161
+	.p2align 4,,10
+	.p2align 3
+.L129:
+# /usr/include/c++/13/bits/random.tcc:407: 			   | (_M_x[__k + 1] & __lower_mask));
+	vpand	xmm0, xmm4, XMMWORD PTR 8[rax]	# vect__5.483, tmp147, MEM <vector(2) long unsigned int> [(long unsigned int *)_4 + 8B]
+	add	rax, 16	# ivtmp.511,
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	vpternlogq	xmm0, xmm5, XMMWORD PTR -16[rax], 248	# vect___y_46.484, tmp142, MEM <vector(2) long unsigned int> [(long unsigned int *)_4],
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	vpsrlq	xmm1, xmm0, 1	# vect__8.488, vect___y_46.484,
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	vpand	xmm0, xmm0, xmm3	# vect__10.490, vect___y_46.484, tmp154
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	vpsubq	xmm0, xmm6, xmm0	# vect__98.491, tmp157, vect__10.490
+	vpand	xmm0, xmm0, xmm2	# vect__99.492, vect__98.491, tmp160
+	vpternlogq	xmm0, xmm1, XMMWORD PTR 3160[rax], 150	# vect_prephitmp_85.493, vect__8.488, MEM <vector(2) long unsigned int> [(long unsigned int *)_4 + 3176B],
+	vmovdqu	XMMWORD PTR -16[rax], xmm0	# MEM <vector(2) long unsigned int> [(long unsigned int *)_4], vect_prephitmp_85.493
+	cmp	rax, rsi	# ivtmp.511, _8
+	jne	.L129	#,
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	mov	rdx, QWORD PTR 1808[rcx]	# tmp163, this_40(D)->_M_x[226]
+# /usr/include/c++/13/bits/random.tcc:407: 			   | (_M_x[__k + 1] & __lower_mask));
+	mov	rax, QWORD PTR 1816[rcx]	# tmp165, this_40(D)->_M_x[227]
+	lea	rsi, 4984[rcx]	# _52,
+# /usr/include/c++/13/bits/random.tcc:416: 	  _M_x[__k] = (_M_x[__k + (__m - __n)] ^ (__y >> 1)
+	vpxor	xmm5, xmm5, xmm5	# tmp191
+# /usr/include/c++/13/bits/random.tcc:407: 			   | (_M_x[__k + 1] & __lower_mask));
+	and	eax, 2147483647	# tmp165,
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	and	rdx, -2147483648	# tmp163,
+# /usr/include/c++/13/bits/random.tcc:406: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	or	rdx, rax	# __y, tmp165
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	and	eax, 1	# tmp167,
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	neg	rax	# tmp168
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	shr	rdx	# tmp170
+# /usr/include/c++/13/bits/random.tcc:408: 	  _M_x[__k] = (_M_x[__k + __m] ^ (__y >> 1)
+	xor	rdx, QWORD PTR 4984[rcx]	# tmp171, this_40(D)->_M_x[623]
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	and	eax, 2567483615	# tmp169,
+	xor	rax, rdx	# tmp172, tmp171
+# /usr/include/c++/13/bits/random.tcc:414: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	mov	rdx, -2147483648	# tmp177,
+	vpbroadcastq	xmm4, rdx	# tmp176, tmp177
+# /usr/include/c++/13/bits/random.tcc:415: 			   | (_M_x[__k + 1] & __lower_mask));
+	mov	edx, 2147483647	# tmp182,
+# /usr/include/c++/13/bits/random.tcc:409: 		       ^ ((__y & 0x01) ? __a : 0));
+	mov	QWORD PTR 1808[rcx], rax	# this_40(D)->_M_x[226], tmp172
+	lea	rax, 1816[rcx]	# ivtmp.503,
+# /usr/include/c++/13/bits/random.tcc:415: 			   | (_M_x[__k + 1] & __lower_mask));
+	vpbroadcastq	xmm3, rdx	# tmp181, tmp182
+# /usr/include/c++/13/bits/random.tcc:417: 		       ^ ((__y & 0x01) ? __a : 0));
+	mov	edx, 1	# tmp189,
+	vpbroadcastq	xmm2, rdx	# tmp188, tmp189
+# /usr/include/c++/13/bits/random.tcc:416: 	  _M_x[__k] = (_M_x[__k + (__m - __n)] ^ (__y >> 1)
+	mov	edx, 2567483615	# tmp195,
+	vpbroadcastq	xmm1, rdx	# tmp194, tmp195
+.L130:
+# /usr/include/c++/13/bits/random.tcc:415: 			   | (_M_x[__k + 1] & __lower_mask));
+	vpand	xmm0, xmm3, XMMWORD PTR 8[rax]	# vect__16.461, tmp181, MEM <vector(2) long unsigned int> [(long unsigned int *)_128 + 8B]
+	add	rax, 16	# ivtmp.503,
+# /usr/include/c++/13/bits/random.tcc:414: 	  _UIntType __y = ((_M_x[__k] & __upper_mask)
+	vpternlogq	xmm0, xmm4, XMMWORD PTR -16[rax], 248	# vect___y_44.462, tmp176, MEM <vector(2) long unsigned int> [(long unsigned int *)_128],
+# /usr/include/c++/13/bits/random.tcc:416: 	  _M_x[__k] = (_M_x[__k + (__m - __n)] ^ (__y >> 1)
+	vpsrlq	xmm6, xmm0, 1	# vect__19.466, vect___y_44.462,
+# /usr/include/c++/13/bits/random.tcc:417: 		       ^ ((__y & 0x01) ? __a : 0));
+	vpand	xmm0, xmm0, xmm2	# vect__21.468, vect___y_44.462, tmp188
+# /usr/include/c++/13/bits/random.tcc:416: 	  _M_x[__k] = (_M_x[__k + (__m - __n)] ^ (__y >> 1)
+	vpsubq	xmm0, xmm5, xmm0	# vect__59.469, tmp191, vect__21.468
+	vpand	xmm0, xmm0, xmm1	# vect__58.470, vect__59.469, tmp194
+	vpternlogq	xmm0, xmm6, XMMWORD PTR -1832[rax], 150	# vect_prephitmp_87.471, vect__19.466, MEM <vector(2) long unsigned int> [(long unsigned int *)_128 + -1816B],
+	vmovdqu	XMMWORD PTR -16[rax], xmm0	# MEM <vector(2) long unsigned int> [(long unsigned int *)_128], vect_prephitmp_87.471
+	cmp	rsi, rax	# _52, ivtmp.503
+	jne	.L130	#,
+# /usr/include/c++/13/bits/random.tcc:420:       _UIntType __y = ((_M_x[__n - 1] & __upper_mask)
+	mov	rax, QWORD PTR 4984[rcx]	# tmp197, this_40(D)->_M_x[623]
+# /usr/include/c++/13/bits/random.tcc:421: 		       | (_M_x[0] & __lower_mask));
+	mov	rdx, QWORD PTR [rcx]	# tmp199, this_40(D)->_M_x[0]
+# /usr/include/c++/13/bits/random.tcc:424:       _M_p = 0;
+	mov	QWORD PTR 4992[rcx], 0	# this_40(D)->_M_p,
+# /usr/include/c++/13/bits/random.tcc:421: 		       | (_M_x[0] & __lower_mask));
+	and	edx, 2147483647	# tmp199,
+# /usr/include/c++/13/bits/random.tcc:420:       _UIntType __y = ((_M_x[__n - 1] & __upper_mask)
+	and	rax, -2147483648	# tmp197,
+# /usr/include/c++/13/bits/random.tcc:420:       _UIntType __y = ((_M_x[__n - 1] & __upper_mask)
+	or	rax, rdx	# __y, tmp199
+# /usr/include/c++/13/bits/random.tcc:422:       _M_x[__n - 1] = (_M_x[__m - 1] ^ (__y >> 1)
+	mov	rdx, rax	# tmp201, __y
+# /usr/include/c++/13/bits/random.tcc:423: 		       ^ ((__y & 0x01) ? __a : 0));
+	and	eax, 1	# tmp203,
+# /usr/include/c++/13/bits/random.tcc:422:       _M_x[__n - 1] = (_M_x[__m - 1] ^ (__y >> 1)
+	shr	rdx	# tmp201
+# /usr/include/c++/13/bits/random.tcc:423: 		       ^ ((__y & 0x01) ? __a : 0));
+	neg	rax	# tmp204
+# /usr/include/c++/13/bits/random.tcc:422:       _M_x[__n - 1] = (_M_x[__m - 1] ^ (__y >> 1)
+	xor	rdx, QWORD PTR 3168[rcx]	# tmp202, this_40(D)->_M_x[396]
+# /usr/include/c++/13/bits/random.tcc:423: 		       ^ ((__y & 0x01) ? __a : 0));
+	and	eax, 2567483615	# tmp205,
+	xor	rax, rdx	# tmp206, tmp202
+	mov	QWORD PTR 4984[rcx], rax	# this_40(D)->_M_x[623], tmp206
+# /usr/include/c++/13/bits/random.tcc:425:     }
+	ret	
+	.cfi_endproc
+.LFE5691:
+	.size	_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv, .-_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv
+	.section	.text._Z14generate_graphidj,"axG",@progbits,_Z14generate_graphidj,comdat
+	.p2align 4
+	.weak	_Z14generate_graphidj
+	.type	_Z14generate_graphidj, @function
+_Z14generate_graphidj:
+.LFB3647:
+	.cfi_startproc
+	endbr64	
+	push	r15	#
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+	push	r14	#
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	push	r13	#
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	push	r12	#
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	push	rbp	#
+	.cfi_def_cfa_offset 48
+	.cfi_offset 6, -48
+	push	rbx	#
+	.cfi_def_cfa_offset 56
+	.cfi_offset 3, -56
+	sub	rsp, 4096	#,
+	.cfi_def_cfa_offset 4152
+	or	QWORD PTR [rsp], 0	#,
+	sub	rsp, 968	#,
+	.cfi_def_cfa_offset 5120
+# src/graph.hpp:26: inline Graph generate_graph(int n, double probability, unsigned int seed) {
+	movsx	r13, esi	#, tmp184
+	vmovsd	QWORD PTR 24[rsp], xmm0	# %sfp, tmp185
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vpxor	xmm0, xmm0, xmm0	# tmp137
+# src/graph.hpp:26: inline Graph generate_graph(int n, double probability, unsigned int seed) {
+	mov	rbx, rdi	# <retval>, tmp183
+	mov	rax, QWORD PTR fs:40	# tmp190, MEM[(<address-space-1> long unsigned int *)40B]
+	mov	QWORD PTR 5048[rsp], rax	# D.107132, tmp190
+	xor	eax, eax	# tmp190
+	mov	rbp, r13	#,
+# src/graph.hpp:13:         : n(vertices),
+	mov	DWORD PTR [rdi], r13d	# *graph_8(D).n, n
+# src/graph.hpp:14:           adjacency(static_cast<std::size_t>(vertices) * vertices, 0) {}
+	imul	r13, r13	# powmult_85, _48
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	mov	QWORD PTR 24[rdi], 0	# MEM[(struct _Vector_impl_data *)graph_8(D) + 8B]._M_end_of_storage,
+# src/graph.hpp:26: inline Graph generate_graph(int n, double probability, unsigned int seed) {
+	mov	r12d, edx	# seed, tmp186
+# /usr/include/c++/13/bits/stl_vector.h:100: 	: _M_start(), _M_finish(), _M_end_of_storage()
+	vmovdqu	XMMWORD PTR 8[rdi], xmm0	# MEM <vector(2) long unsigned int> [(unsigned char * *)graph_8(D) + 8B], tmp137
+# /usr/include/c++/13/bits/stl_vector.h:381: 	return __n != 0 ? _Tr::allocate(_M_impl, __n) : pointer();
+	test	r13, r13	# powmult_85
+	je	.L155	#,
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	rdi, r13	#, powmult_85
+	call	_Znwm@PLT	#
+# /usr/include/c++/13/bits/stl_algobase.h:951: 	__builtin_memset(__first, static_cast<unsigned char>(__tmp), __len);
+	mov	rdx, r13	#, powmult_85
+	xor	esi, esi	#
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	lea	r14, [rax+r13]	# _55,
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 8[rbx], rax	# MEM[(struct _Vector_base *)graph_8(D) + 8B]._M_impl.D.66103._M_start, tmp138
+# /usr/include/c++/13/bits/new_allocator.h:151: 	return static_cast<_Tp*>(_GLIBCXX_OPERATOR_NEW(__n * sizeof(_Tp)));
+	mov	rdi, rax	# tmp138, tmp187
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 24[rbx], r14	# MEM[(struct _Vector_base *)graph_8(D) + 8B]._M_impl.D.66103._M_end_of_storage, _55
+# /usr/include/c++/13/bits/stl_algobase.h:951: 	__builtin_memset(__first, static_cast<unsigned char>(__tmp), __len);
+	call	memset@PLT	#
+.L135:
+# src/graph.hpp:29:     std::mt19937 generator(seed);
+	mov	ecx, r12d	# generator__M_x_I_lsm0.527, seed
+# /usr/include/c++/13/bits/stl_vector.h:1706: 	this->_M_impl._M_finish =
+	mov	QWORD PTR 16[rbx], r14	# MEM[(struct vector *)graph_8(D) + 8B].D.66764._M_impl.D.66103._M_finish, _55
+# /usr/include/c++/13/bits/random.tcc:333:       for (size_t __i = 1; __i < state_size; ++__i)
+	mov	edx, 1	# __i,
+	lea	r14, 48[rsp]	# tmp171,
+# /usr/include/c++/13/bits/random.tcc:330:       _M_x[0] = __detail::__mod<_UIntType,
+	mov	QWORD PTR 48[rsp], rcx	# generator._M_x[0], generator__M_x_I_lsm0.527
+	.p2align 4,,10
+	.p2align 3
+.L136:
+# /usr/include/c++/13/bits/random.tcc:336: 	  __x ^= __x >> (__w - 2);
+	mov	rax, rcx	# tmp143, generator__M_x_I_lsm0.527
+	shr	rax, 30	# tmp143,
+# /usr/include/c++/13/bits/random.tcc:336: 	  __x ^= __x >> (__w - 2);
+	xor	rax, rcx	# __x, generator__M_x_I_lsm0.527
+# /usr/include/c++/13/bits/random.tcc:337: 	  __x *= __f;
+	imul	rax, rax, 1812433253	# __x, __x,
+# /usr/include/c++/13/bits/random.h:143: 	    __res %= __m;
+	lea	ecx, [rax+rdx]	# generator__M_x_I_lsm0.527,
+# /usr/include/c++/13/bits/random.tcc:339: 	  _M_x[__i] = __detail::__mod<_UIntType,
+	mov	QWORD PTR [r14+rdx*8], rcx	# MEM[(long unsigned int *)&generator + __i_117 * 8], generator__M_x_I_lsm0.527
+# /usr/include/c++/13/bits/random.tcc:333:       for (size_t __i = 1; __i < state_size; ++__i)
+	inc	rdx	# __i
+# /usr/include/c++/13/bits/random.tcc:333:       for (size_t __i = 1; __i < state_size; ++__i)
+	cmp	rdx, 624	# __i,
+	jne	.L136	#,
+# /usr/include/c++/13/bits/random.tcc:342:       _M_p = state_size;
+	mov	QWORD PTR 5040[rsp], 624	# generator._M_p,
+# src/graph.hpp:32:     for (int u = 0; u < n; ++u) {
+	test	ebp, ebp	# n
+	jle	.L133	#,
+# src/graph.hpp:33:         for (int v = u + 1; v < n; ++v) {
+	cmp	ebp, 1	# n,
+	je	.L133	#,
+	mov	eax, ebp	# _52, n
+	mov	QWORD PTR 32[rsp], 1	# %sfp,
+	fld	DWORD PTR .LC10[rip]	#
+	vxorps	xmm3, xmm3, xmm3	# tmp188
+	mov	QWORD PTR 40[rsp], rax	# %sfp, _52
+	vmovsd	xmm2, QWORD PTR .LC8[rip]	# __tmp,
+	xor	r12d, r12d	# ivtmp.541
+	.p2align 4,,10
+	.p2align 3
+.L145:
+# /usr/include/c++/13/bits/random.tcc:458:       if (_M_p >= state_size)
+	mov	rdx, QWORD PTR 5040[rsp]	# _90, generator._M_p
+	mov	r13, QWORD PTR 32[rsp]	# ivtmp.539, %sfp
+	.p2align 4,,10
+	.p2align 3
+.L139:
+	mov	rax, rdx	# prephitmp_142, _90
+	mov	r15d, 2	# ivtmp_123,
+# /usr/include/c++/13/bits/random.tcc:3363:       _RealType __sum = _RealType(0);
+	vxorpd	xmm0, xmm0, xmm0	# __sum
+# /usr/include/c++/13/bits/random.tcc:3364:       _RealType __tmp = _RealType(1);
+	vmovsd	QWORD PTR 8[rsp], xmm2	# %sfp, __tmp
+# /usr/include/c++/13/bits/random.tcc:458:       if (_M_p >= state_size)
+	cmp	rdx, 623	# _90,
+	ja	.L159	#,
+.L140:
+# /usr/include/c++/13/bits/random.tcc:462:       result_type __z = _M_x[_M_p++];
+	lea	rdx, 1[rax]	# _90,
+# /usr/include/c++/13/bits/random.tcc:462:       result_type __z = _M_x[_M_p++];
+	mov	rax, QWORD PTR 48[rsp+rax*8]	# __z, generator._M_x[prephitmp_144]
+# /usr/include/c++/13/bits/random.tcc:3368: 	  __tmp *= __r;
+	fld	st(0)	#
+	fmul	QWORD PTR 8[rsp]	# %sfp
+# /usr/include/c++/13/bits/random.tcc:462:       result_type __z = _M_x[_M_p++];
+	mov	QWORD PTR 5040[rsp], rdx	# generator._M_p, _90
+# /usr/include/c++/13/bits/random.tcc:463:       __z ^= (__z >> __u) & __d;
+	mov	rdi, rax	# tmp147, __z
+	shr	rdi, 11	# tmp147,
+# /usr/include/c++/13/bits/random.tcc:463:       __z ^= (__z >> __u) & __d;
+	mov	edi, edi	# _93, tmp147
+# /usr/include/c++/13/bits/random.tcc:463:       __z ^= (__z >> __u) & __d;
+	xor	rax, rdi	# __z, _93
+# /usr/include/c++/13/bits/random.tcc:464:       __z ^= (__z << __s) & __b;
+	mov	rdi, rax	# tmp148, __z
+	sal	rdi, 7	# tmp148,
+# /usr/include/c++/13/bits/random.tcc:464:       __z ^= (__z << __s) & __b;
+	and	edi, 2636928640	# _96,
+# /usr/include/c++/13/bits/random.tcc:464:       __z ^= (__z << __s) & __b;
+	xor	rax, rdi	# __z, _96
+# /usr/include/c++/13/bits/random.tcc:465:       __z ^= (__z << __t) & __c;
+	mov	rdi, rax	# tmp149, __z
+	sal	rdi, 15	# tmp149,
+# /usr/include/c++/13/bits/random.tcc:465:       __z ^= (__z << __t) & __c;
+	and	edi, 4022730752	# _99,
+# /usr/include/c++/13/bits/random.tcc:465:       __z ^= (__z << __t) & __c;
+	xor	rax, rdi	# __z, _99
+# /usr/include/c++/13/bits/random.tcc:466:       __z ^= (__z >> __l);
+	mov	rdi, rax	# _101, __z
+	shr	rdi, 18	# _101,
+# /usr/include/c++/13/bits/random.tcc:466:       __z ^= (__z >> __l);
+	xor	rax, rdi	# __z, _101
+# /usr/include/c++/13/bits/random.tcc:3367: 	  __sum += _RealType(__urng() - __urng.min()) * __tmp;
+	vcvtusi2sd	xmm1, xmm3, rax	# tmp189, tmp188, __z
+# /usr/include/c++/13/bits/random.tcc:3367: 	  __sum += _RealType(__urng() - __urng.min()) * __tmp;
+	vfmadd231sd	xmm0, xmm1, QWORD PTR 8[rsp]	# __sum, tmp151, %sfp
+# /usr/include/c++/13/bits/random.tcc:3368: 	  __tmp *= __r;
+	fstp	QWORD PTR 8[rsp]	# %sfp
+# /usr/include/c++/13/bits/random.tcc:3365:       for (size_t __k = __m; __k != 0; --__k)
+	cmp	r15d, 1	# ivtmp_123,
+	je	.L157	#,
+	mov	r15d, 1	# ivtmp_123,
+	mov	rax, rdx	# prephitmp_142, _90
+# /usr/include/c++/13/bits/random.tcc:458:       if (_M_p >= state_size)
+	cmp	rdx, 623	# _90,
+	jbe	.L140	#,
+	fstp	st(0)		#
+	jmp	.L156	#
+	.p2align 4,,10
+	.p2align 3
+.L159:
+	fstp	st(0)		#
+.L156:
+# /usr/include/c++/13/bits/random.tcc:459: 	_M_gen_rand();
+	mov	rdi, r14	#, tmp171
+	vmovsd	QWORD PTR 16[rsp], xmm0	# %sfp, __sum
+	call	_ZNSt23mersenne_twister_engineImLm32ELm624ELm397ELm31ELm2567483615ELm11ELm4294967295ELm7ELm2636928640ELm15ELm4022730752ELm18ELm1812433253EE11_M_gen_randEv	#
+# /usr/include/c++/13/bits/random.tcc:462:       result_type __z = _M_x[_M_p++];
+	mov	rax, QWORD PTR 5040[rsp]	# prephitmp_142, generator._M_p
+	vmovsd	xmm2, QWORD PTR .LC8[rip]	# __tmp,
+	vxorps	xmm3, xmm3, xmm3	# tmp188
+	fld	DWORD PTR .LC10[rip]	#
+	vmovsd	xmm0, QWORD PTR 16[rsp]	# __sum, %sfp
+	jmp	.L140	#
+	.p2align 4,,10
+	.p2align 3
+.L157:
+# /usr/include/c++/13/bits/random.tcc:3370:       __ret = __sum / __tmp;
+	vdivsd	xmm0, xmm0, QWORD PTR 8[rsp]	# __ret, __sum, %sfp
+# /usr/include/c++/13/bits/random.tcc:3374: 	  __ret = std::nextafter(_RealType(1), _RealType(0));
+	vcmplesd	xmm1, xmm2, xmm0	#, tmp175, __tmp, __ret
+	vmovsd	xmm4, QWORD PTR .LC9[rip]	# tmp202,
+# /usr/include/c++/13/bits/random.h:3746: 	if ((__aurng() - __aurng.min())
+	vmovsd	xmm7, QWORD PTR 24[rsp]	# probability, %sfp
+# /usr/include/c++/13/bits/random.tcc:3374: 	  __ret = std::nextafter(_RealType(1), _RealType(0));
+	vblendvpd	xmm0, xmm0, xmm4, xmm1	# __ret, __ret, tmp202, tmp175
+# /usr/include/c++/13/bits/random.h:3746: 	if ((__aurng() - __aurng.min())
+	vcomisd	xmm7, xmm0	# probability, __ret
+	jbe	.L143	#,
+# src/graph.hpp:17:         adjacency[static_cast<std::size_t>(u) * n + v] = 1;
+	movsx	rax, DWORD PTR [rbx]	# graph_8(D)->n, graph_8(D)->n
+# src/graph.hpp:17:         adjacency[static_cast<std::size_t>(u) * n + v] = 1;
+	mov	rdi, QWORD PTR 8[rbx]	# tmp160, MEM[(struct vector *)graph_8(D) + 8B].D.66764._M_impl.D.66103._M_start
+# src/graph.hpp:17:         adjacency[static_cast<std::size_t>(u) * n + v] = 1;
+	imul	rax, r12	# tmp158, ivtmp.541
+# src/graph.hpp:17:         adjacency[static_cast<std::size_t>(u) * n + v] = 1;
+	add	rdi, r13	# tmp160, ivtmp.539
+	mov	BYTE PTR [rdi+rax], 1	# *_24,
+# src/graph.hpp:18:         adjacency[static_cast<std::size_t>(v) * n + u] = 1;
+	movsx	rax, DWORD PTR [rbx]	# graph_8(D)->n, graph_8(D)->n
+# src/graph.hpp:18:         adjacency[static_cast<std::size_t>(v) * n + u] = 1;
+	mov	rdi, QWORD PTR 8[rbx]	# tmp166, MEM[(struct vector *)graph_8(D) + 8B].D.66764._M_impl.D.66103._M_start
+# src/graph.hpp:18:         adjacency[static_cast<std::size_t>(v) * n + u] = 1;
+	imul	rax, r13	# tmp164, ivtmp.539
+# src/graph.hpp:18:         adjacency[static_cast<std::size_t>(v) * n + u] = 1;
+	add	rdi, r12	# tmp166, ivtmp.541
+	mov	BYTE PTR [rdi+rax], 1	# *_30,
+.L143:
+# src/graph.hpp:33:         for (int v = u + 1; v < n; ++v) {
+	inc	r13	# ivtmp.539
+	cmp	ebp, r13d	# n, ivtmp.539
+	jg	.L139	#,
+	inc	QWORD PTR 32[rsp]	# %sfp
+	inc	r12	# ivtmp.541
+	mov	rax, QWORD PTR 32[rsp]	# ivtmp.544, %sfp
+	cmp	QWORD PTR 40[rsp], rax	# %sfp, ivtmp.544
+	jne	.L145	#,
+	fstp	st(0)		#
+.L133:
+# src/graph.hpp:41: }
+	mov	rax, QWORD PTR 5048[rsp]	# tmp191, D.107132
+	sub	rax, QWORD PTR fs:40	# tmp191, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L158	#,
+	add	rsp, 5064	#,
+	.cfi_remember_state
+	.cfi_def_cfa_offset 56
+	mov	rax, rbx	#, <retval>
+	pop	rbx	#
+	.cfi_def_cfa_offset 48
+	pop	rbp	#
+	.cfi_def_cfa_offset 40
+	pop	r12	#
+	.cfi_def_cfa_offset 32
+	pop	r13	#
+	.cfi_def_cfa_offset 24
+	pop	r14	#
+	.cfi_def_cfa_offset 16
+	pop	r15	#
+	.cfi_def_cfa_offset 8
+	ret	
+.L155:
+	.cfi_restore_state
+# /usr/include/c++/13/bits/stl_vector.h:398: 	this->_M_impl._M_start = this->_M_allocate(__n);
+	mov	QWORD PTR 8[rdi], 0	# MEM[(struct _Vector_base *)graph_8(D) + 8B]._M_impl.D.66103._M_start,
+# /usr/include/c++/13/bits/stl_algobase.h:1124: 	return __first;
+	xor	r14d, r14d	# _55
+# /usr/include/c++/13/bits/stl_vector.h:400: 	this->_M_impl._M_end_of_storage = this->_M_impl._M_start + __n;
+	mov	QWORD PTR 24[rdi], 0	# MEM[(struct _Vector_base *)graph_8(D) + 8B]._M_impl.D.66103._M_end_of_storage,
+	jmp	.L135	#
+.L158:
+# src/graph.hpp:41: }
+	call	__stack_chk_fail@PLT	#
+	.cfi_endproc
+.LFE3647:
+	.size	_Z14generate_graphidj, .-_Z14generate_graphidj
+	.section	.rodata.str1.8,"aMS",@progbits,1
+	.align 8
+.LC13:
+	.string	"basic_string: construction from null is not valid"
+	.section	.rodata.str1.1,"aMS",@progbits,1
+.LC14:
+	.string	"stoi"
+	.section	.rodata.str1.8
+	.align 8
+.LC15:
+	.string	"\320\232\320\276\320\273\320\270\321\207\320\265\321\201\321\202\320\262\320\276 \320\262\320\265\321\200\321\210\320\270\320\275 \320\264\320\276\320\273\320\266\320\275\320\276 \320\261\321\213\321\202\321\214 \320\277\320\276\320\273\320\276\320\266\320\270\321\202\320\265\320\273\321\214\320\275\321\213\320\274\n"
+	.align 8
+.LC17:
+	.string	"\320\232\320\276\320\273\320\270\321\207\320\265\321\201\321\202\320\262\320\276 \320\262\320\265\321\200\321\210\320\270\320\275: "
+	.align 8
+.LC18:
+	.string	"\320\237\320\276\321\201\320\265\321\211\320\265\320\275\320\276 \320\262\320\265\321\200\321\210\320\270\320\275: "
+	.align 8
+.LC19:
+	.string	"\320\234\320\260\320\272\321\201\320\270\320\274\320\260\320\273\321\214\320\275\320\276\320\265 \321\200\320\260\321\201\321\201\321\202\320\276\321\217\320\275\320\270\320\265: "
+	.section	.rodata.str1.1
+.LC20:
+	.string	"\320\222\321\200\320\265\320\274\321\217 \320\276\320\261\321\205\320\276\320\264\320\260: "
+.LC21:
+	.string	" \321\201\n"
+	.section	.rodata.str1.8
+	.align 8
+.LC22:
+	.string	"\320\235\320\265\320\272\320\276\321\200\321\200\320\265\320\272\321\202\320\275\320\276\320\265 \320\272\320\276\320\273\320\270\321\207\320\265\321\201\321\202\320\262\320\276 \320\262\320\265\321\200\321\210\320\270\320\275\n"
+	.section	.text.unlikely,"ax",@progbits
+.LCOLDB23:
+	.section	.text.startup,"ax",@progbits
+.LHOTB23:
+	.p2align 4
+	.globl	main
+	.type	main, @function
+main:
+.LFB4789:
+	.cfi_startproc
+	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+	.cfi_lsda 0x1b,.LLSDA4789
+	endbr64	
+	push	r15	#
+	.cfi_def_cfa_offset 16
+	.cfi_offset 15, -16
+	push	r14	#
+	.cfi_def_cfa_offset 24
+	.cfi_offset 14, -24
+	push	r13	#
+	.cfi_def_cfa_offset 32
+	.cfi_offset 13, -32
+	push	r12	#
+	.cfi_def_cfa_offset 40
+	.cfi_offset 12, -40
+	push	rbp	#
+	.cfi_def_cfa_offset 48
+	.cfi_offset 6, -48
+	push	rbx	#
+	.cfi_def_cfa_offset 56
+	.cfi_offset 3, -56
+	sub	rsp, 120	#,
+	.cfi_def_cfa_offset 176
+# src/bfs_levels_simd.cpp:10: int main(int argc, char* argv[]) {
+	mov	rax, QWORD PTR fs:40	# tmp291, MEM[(<address-space-1> long unsigned int *)40B]
+	mov	QWORD PTR 104[rsp], rax	# D.107247, tmp291
+	xor	eax, eax	# tmp291
+# src/bfs_levels_simd.cpp:13:     if (argc > 1) {
+	cmp	edi, 1	# tmp265,
+	jle	.L197	#,
+# src/bfs_levels_simd.cpp:15:             n = std::stoi(argv[1]);
+	mov	r12, QWORD PTR 8[rsi]	# _2, MEM[(char * *)argv_14(D) + 8B]
+# /usr/include/c++/13/bits/basic_string.h:189: 	: allocator_type(__a), _M_p(__dat) { }
+	lea	r13, 80[rsp]	# _96,
+	lea	r14, 64[rsp]	# tmp255,
+	mov	QWORD PTR 64[rsp], r13	# MEM[(struct _Alloc_hider *)&D.96615]._M_p, _96
+# /usr/include/c++/13/bits/basic_string.h:645: 	if (__s == 0)
+	test	r12, r12	# _2
+	je	.L223	#,
+# /usr/include/c++/13/bits/char_traits.h:399: 	return __builtin_strlen(__s);
+	mov	rdi, r12	#, _2
+	call	strlen@PLT	#
+# /usr/include/c++/13/bits/basic_string.tcc:225: 	size_type __dnew = static_cast<size_type>(std::distance(__beg, __end));
+	mov	QWORD PTR 32[rsp], rax	# MEM[(long unsigned int *)_69], tmp171
+# /usr/include/c++/13/bits/char_traits.h:399: 	return __builtin_strlen(__s);
+	mov	rbx, rax	# tmp171, tmp267
+# /usr/include/c++/13/bits/basic_string.tcc:227: 	if (__dnew > size_type(_S_local_capacity))
+	cmp	rax, 15	# tmp171,
+	ja	.L224	#,
+# /usr/include/c++/13/bits/basic_string.h:427: 	if (__n == 1)
+	cmp	rax, 1	# tmp171,
+	jne	.L166	#,
+# /usr/include/c++/13/bits/char_traits.h:358: 	__c1 = __c2;
+	movzx	eax, BYTE PTR [r12]	# _104, MEM[(const char_type &)_2]
+	lea	rbp, 32[rsp]	# tmp254,
+# /usr/include/c++/13/bits/char_traits.h:358: 	__c1 = __c2;
+	mov	BYTE PTR 80[rsp], al	# MEM[(char_type &)&D.96615 + 16], _104
+.L167:
+# /usr/include/c++/13/bits/basic_string.tcc:251: 	_M_set_length(__dnew);
+	mov	rax, QWORD PTR 32[rsp]	# __dnew.2_99, MEM[(long unsigned int *)_69]
+# /usr/include/c++/13/bits/char_traits.h:358: 	__c1 = __c2;
+	mov	rdx, QWORD PTR 64[rsp]	# D.96615._M_dataplus._M_p, D.96615._M_dataplus._M_p
+# /usr/include/c++/13/bits/basic_string.h:218:       { _M_string_length = __length; }
+	mov	QWORD PTR 72[rsp], rax	# D.96615._M_string_length, __dnew.2_99
+# /usr/include/c++/13/bits/char_traits.h:358: 	__c1 = __c2;
+	mov	BYTE PTR [rdx+rax], 0	# MEM[(char_type &)_101],
+# /usr/include/c++/13/ext/string_conversions.h:65: 	_Save_errno() : _M_errno(errno) { errno = 0; }
+	call	__errno_location@PLT	#
+# /usr/include/c++/13/bits/basic_string.h:223:       { return _M_dataplus._M_p; }
+	mov	r12, QWORD PTR 64[rsp]	# _33, D.96615._M_dataplus._M_p
+# /usr/include/c++/13/ext/string_conversions.h:82:       const _TRet __tmp = __convf(__str, &__endptr, __base...);
+	mov	edx, 10	#,
+	mov	rsi, rbp	#, tmp254
+# /usr/include/c++/13/ext/string_conversions.h:65: 	_Save_errno() : _M_errno(errno) { errno = 0; }
+	mov	r15d, DWORD PTR [rax]	# _106, *_105
+# /usr/include/c++/13/ext/string_conversions.h:65: 	_Save_errno() : _M_errno(errno) { errno = 0; }
+	mov	rbx, rax	# _105, tmp269
+# /usr/include/c++/13/ext/string_conversions.h:65: 	_Save_errno() : _M_errno(errno) { errno = 0; }
+	xor	eax, eax	#
+	mov	DWORD PTR [rbx], eax	# *_105,
+# /usr/include/c++/13/ext/string_conversions.h:82:       const _TRet __tmp = __convf(__str, &__endptr, __base...);
+	mov	rdi, r12	#, _33
+	call	__isoc23_strtol@PLT	#
+	mov	r13, rax	# _107, tmp270
+# /usr/include/c++/13/ext/string_conversions.h:84:       if (__endptr == __str)
+	cmp	r12, QWORD PTR 32[rsp]	# _33, MEM[(char * *)_69]
+	je	.L225	#,
+# /usr/include/c++/13/ext/string_conversions.h:86:       else if (errno == ERANGE
+	mov	edx, DWORD PTR [rbx]	# _109, *_105
+# /usr/include/c++/13/ext/string_conversions.h:87: 	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+	cmp	edx, 34	# _109,
+	je	.L170	#,
+# /usr/include/c++/13/ext/string_conversions.h:78: 	      || __val > _TRet(__numeric_traits<int>::__max);
+	mov	eax, 2147483648	# tmp186,
+# /usr/include/c++/13/ext/string_conversions.h:87: 	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+	mov	ecx, 4294967295	# tmp187,
+# /usr/include/c++/13/ext/string_conversions.h:78: 	      || __val > _TRet(__numeric_traits<int>::__max);
+	add	rax, r13	# tmp185, _107
+# /usr/include/c++/13/ext/string_conversions.h:87: 	  || _Range_chk::_S_chk(__tmp, std::is_same<_Ret, int>{}))
+	cmp	rcx, rax	# tmp187, tmp185
+	jb	.L170	#,
+# /usr/include/c++/13/ext/string_conversions.h:90: 	__ret = __tmp;
+	mov	r12d, r13d	# __ret, _107
+# /usr/include/c++/13/ext/string_conversions.h:66: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+	test	edx, edx	# _109
+	jne	.L173	#,
+# /usr/include/c++/13/ext/string_conversions.h:66: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+	mov	DWORD PTR [rbx], r15d	# *_105, _106
+.L173:
+# /usr/include/c++/13/bits/basic_string.h:804:       { _M_dispose(); }
+	mov	rdi, r14	#, tmp255
+	call	_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@PLT	#
+# src/bfs_levels_simd.cpp:22:     if (n <= 0) {
+	test	r13d, r13d	# _107
+	jle	.L226	#,
+.L161:
+# src/bfs_levels_simd.cpp:31:     Graph graph = generate_graph(n, probability, seed);
+	vmovsd	xmm0, QWORD PTR .LC16[rip]	#,
+	mov	edx, 42	#,
+	mov	esi, r12d	#, __ret
+	mov	rdi, rbp	#, tmp254
+# src/bfs_levels_simd.cpp:35:     std::vector<int> distance = bfs_levels_simd(graph, start);
+	mov	r13, rsp	# tmp258,
+.LEHB5:
+# src/bfs_levels_simd.cpp:31:     Graph graph = generate_graph(n, probability, seed);
+	call	_Z14generate_graphidj	#
+.LEHE5:
+# src/bfs_levels_simd.cpp:33:     double start_time = omp_get_wtime();
+	call	omp_get_wtime@PLT	#
+# src/bfs_levels_simd.cpp:35:     std::vector<int> distance = bfs_levels_simd(graph, start);
+	xor	edx, edx	#
+	mov	rsi, rbp	#, tmp254
+	mov	rdi, r13	#, tmp258
+# src/bfs_levels_simd.cpp:33:     double start_time = omp_get_wtime();
+	vmovq	rbx, xmm0	# start_time, tmp273
+.LEHB6:
+# src/bfs_levels_simd.cpp:35:     std::vector<int> distance = bfs_levels_simd(graph, start);
+	call	_Z15bfs_levels_simdRK5Graphi	#
+.LEHE6:
+# src/bfs_levels_simd.cpp:37:     double elapsed_time = omp_get_wtime() - start_time;
+	call	omp_get_wtime@PLT	#
+# src/bfs_levels_simd.cpp:37:     double elapsed_time = omp_get_wtime() - start_time;
+	vmovq	xmm6, rbx	# start_time, start_time
+# /usr/include/c++/13/bits/stl_iterator.h:1077:       : _M_current(__i) { }
+	mov	rcx, QWORD PTR 8[rsp]	# _72, MEM[(int * const &)&distance + 8]
+	mov	rsi, QWORD PTR [rsp]	# SR.209, MEM[(int * const &)&distance]
+# src/bfs_levels_simd.cpp:37:     double elapsed_time = omp_get_wtime() - start_time;
+	vsubsd	xmm5, xmm0, xmm6	# elapsed_time, tmp274, start_time
+	vmovq	rbp, xmm5	# elapsed_time, elapsed_time
+# /usr/include/c++/13/bits/stl_algobase.h:2127:       for (; __first != __last; ++__first)
+	cmp	rsi, rcx	# SR.209, _72
+	je	.L198	#,
+	lea	rdx, -4[rcx]	# tmp204,
+	mov	rax, rsi	# ivtmp.590, SR.209
+	sub	rdx, rsi	# _169, SR.209
+	mov	rdi, rdx	# tmp205, _169
+	shr	rdi, 2	# tmp205,
+	inc	rdi	# niters.562
+	cmp	rdx, 8	# _169,
+	jbe	.L199	#,
+	vpxor	xmm0, xmm0, xmm0	# vect___n_93.566
+# /usr/include/c++/13/bits/stl_algobase.h:2128: 	if (__pred(__first))
+	vpxor	xmm3, xmm3, xmm3	# tmp209
+	vpcmpeqd	xmm1, xmm1, xmm1	# tmp211
+	mov	rdx, rdi	# bnd.563, niters.562
+	shr	rdx, 2	# bnd.563,
+	sal	rdx, 4	# tmp207,
+	add	rdx, rsi	# _143, SR.209
+	.p2align 4,,10
+	.p2align 3
+.L181:
+	vmovdqu	xmm4, XMMWORD PTR [rax]	# tmp304, MEM <vector(4) int> [(int &)_1]
+	add	rax, 16	# ivtmp.590,
+	vpcmpd	k1, xmm4, xmm3, 5	# mask__95.570, tmp304, tmp209,
+	vmovdqa64	xmm2{k1}{z}, xmm1	# _178, mask__95.570,, tmp211
+	kshiftrb	k1, k1, 2	# mask_patt_117.571, mask__95.570,
+	vpsubq	xmm0, xmm0, xmm2	# vect__114.573, vect___n_93.566, _178
+	vmovdqa64	xmm2{k1}{z}, xmm1	# _179, mask_patt_117.571,, tmp211
+	vpsubq	xmm0, xmm0, xmm2	# vect___n_93.566, vect__114.573, _179
+	cmp	rax, rdx	# ivtmp.590, _143
+	jne	.L181	#,
+	vpsrldq	xmm1, xmm0, 8	# tmp215, vect___n_93.566,
+	vpaddq	xmm0, xmm0, xmm1	# tmp216, vect___n_93.566, tmp215
+	vmovq	rax, xmm0	# stmp__114.574, tmp216
+	test	dil, 3	# niters.562,
+	je	.L182	#,
+	and	rdi, -4	# niters_vector_mult_vf.564,
+	lea	rdx, [rsi+rdi*4]	# tmp.565,
+	.p2align 4,,10
+	.p2align 3
+.L184:
+# /usr/include/c++/13/bits/stl_algobase.h:2129: 	  ++__n;
+	cmp	DWORD PTR [rdx], -2147483648	# MEM[(int &)_159],
+	adc	rax, 0	# stmp__114.574,
+# /usr/include/c++/13/bits/stl_algobase.h:2127:       for (; __first != __last; ++__first)
+	add	rdx, 4	# ivtmp.585,
+	cmp	rcx, rdx	# _72, ivtmp.585
+	jne	.L184	#,
+.L182:
+# src/bfs_levels_simd.cpp:43:     );
+	mov	ebx, eax	# visited_count, stmp__114.574
+# /usr/include/c++/13/bits/stl_iterator.h:1111: 	++_M_current;
+	lea	rax, 4[rsi]	# _155,
+# src/bfs_levels_simd.cpp:48:     );
+	mov	edi, DWORD PTR [rsi]	# prephitmp_67, *_71
+# /usr/include/c++/13/bits/stl_algo.h:5714:       while (++__first != __last)
+	cmp	rcx, rax	# _72, _155
+	je	.L179	#,
+	.p2align 4,,10
+	.p2align 3
+.L187:
+# /usr/include/c++/13/bits/predefined_ops.h:45:       { return *__it1 < *__it2; }
+	mov	edx, DWORD PTR [rax]	# _65, MEM[(int &)_6]
+# /usr/include/c++/13/bits/stl_algo.h:5715: 	if (__comp(__result, __first))
+	cmp	edx, edi	# _65, prephitmp_67
+	jle	.L186	#,
+# /usr/include/c++/13/bits/predefined_ops.h:45:       { return *__it1 < *__it2; }
+	mov	edi, edx	# prephitmp_67, _65
+# /usr/include/c++/13/bits/stl_algo.h:5716: 	  __result = __first;
+	mov	rsi, rax	# SR.209, ivtmp.578
+.L186:
+# /usr/include/c++/13/bits/stl_algo.h:5714:       while (++__first != __last)
+	add	rax, 4	# ivtmp.578,
+	cmp	rax, rcx	# ivtmp.578, _72
+	jne	.L187	#,
+.L179:
+# src/bfs_levels_simd.cpp:50:     std::cout << "Количество вершин: " << n << '\n';
+	lea	r14, _ZSt4cout[rip]	# tmp257,
+# src/bfs_levels_simd.cpp:48:     );
+	mov	r15d, DWORD PTR [rsi]	# max_distance, *SR.209_63
+# src/bfs_levels_simd.cpp:50:     std::cout << "Количество вершин: " << n << '\n';
+	lea	rsi, .LC17[rip]	# tmp220,
+	mov	rdi, r14	#, tmp257
+.LEHB7:
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+	mov	rdi, rax	# _36, tmp275
+# src/bfs_levels_simd.cpp:50:     std::cout << "Количество вершин: " << n << '\n';
+	mov	esi, r12d	#, __ret
+	call	_ZNSolsEi@PLT	#
+	mov	rdi, rax	# _38, tmp276
+# src/bfs_levels_simd.cpp:50:     std::cout << "Количество вершин: " << n << '\n';
+	mov	esi, 10	#,
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0	#
+# src/bfs_levels_simd.cpp:51:     std::cout << "Посещено вершин: " << visited_count << '\n';
+	lea	rsi, .LC18[rip]	# tmp222,
+	mov	rdi, r14	#, tmp257
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+	mov	rdi, rax	# _41, tmp277
+# src/bfs_levels_simd.cpp:51:     std::cout << "Посещено вершин: " << visited_count << '\n';
+	mov	esi, ebx	#, visited_count
+	call	_ZNSolsEi@PLT	#
+	mov	rdi, rax	# _43, tmp278
+# src/bfs_levels_simd.cpp:51:     std::cout << "Посещено вершин: " << visited_count << '\n';
+	mov	esi, 10	#,
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0	#
+# src/bfs_levels_simd.cpp:52:     std::cout << "Максимальное расстояние: " << max_distance << '\n';
+	lea	rsi, .LC19[rip]	# tmp224,
+	mov	rdi, r14	#, tmp257
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+	mov	rdi, rax	# _46, tmp279
+# src/bfs_levels_simd.cpp:52:     std::cout << "Максимальное расстояние: " << max_distance << '\n';
+	mov	esi, r15d	#, max_distance
+	call	_ZNSolsEi@PLT	#
+	mov	rdi, rax	# _48, tmp280
+# src/bfs_levels_simd.cpp:52:     std::cout << "Максимальное расстояние: " << max_distance << '\n';
+	mov	esi, 10	#,
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_c.isra.0	#
+# /usr/include/c++/13/ostream:134: 	__pf(*this);
+	mov	rax, QWORD PTR _ZSt4cout[rip]	# cout._vptr.basic_ostream, cout._vptr.basic_ostream
+# src/bfs_levels_simd.cpp:55:               << "Время обхода: " << elapsed_time << " с\n";
+	lea	rsi, .LC20[rip]	# tmp233,
+	mov	rdi, r14	#, tmp257
+# /usr/include/c++/13/ostream:134: 	__pf(*this);
+	mov	rdx, QWORD PTR -24[rax]	# _76, MEM[(long int *)_73 + -24B]
+	add	rdx, r14	# _76, tmp257
+# /usr/include/c++/13/bits/ios_base.h:84:   { return _Ios_Fmtflags(static_cast<int>(__a) & static_cast<int>(__b)); }
+	mov	eax, DWORD PTR 24[rdx]	# tmp230, _76->_M_flags
+# /usr/include/c++/13/bits/ios_base.h:744:       _M_precision = __prec;
+	mov	QWORD PTR 8[rdx], 9	# _76->_M_precision,
+# /usr/include/c++/13/bits/ios_base.h:84:   { return _Ios_Fmtflags(static_cast<int>(__a) & static_cast<int>(__b)); }
+	and	eax, -261	# tmp230,
+# /usr/include/c++/13/bits/ios_base.h:88:   { return _Ios_Fmtflags(static_cast<int>(__a) | static_cast<int>(__b)); }
+	or	eax, 4	# tmp232,
+	mov	DWORD PTR 24[rdx], eax	# MEM[(_Ios_Fmtflags &)_76 + 24], tmp232
+# src/bfs_levels_simd.cpp:55:               << "Время обхода: " << elapsed_time << " с\n";
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+	mov	rdi, rax	# _51, tmp281
+# /usr/include/c++/13/ostream:223:       { return _M_insert(__f); }
+	vmovq	xmm0, rbp	#, elapsed_time
+	call	_ZNSo9_M_insertIdEERSoT_@PLT	#
+	mov	rdi, rax	# _77, tmp282
+# src/bfs_levels_simd.cpp:55:               << "Время обхода: " << elapsed_time << " с\n";
+	lea	rsi, .LC21[rip]	# tmp235,
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+.LEHE7:
+# src/bfs_levels_simd.cpp:58: }
+	mov	rdi, r13	#, tmp258
+	call	_ZNSt6vectorIiSaIiEED1Ev	#
+# src/graph.hpp:8: struct Graph {
+	lea	rdi, 40[rsp]	# tmp238,
+	call	_ZNSt6vectorIhSaIhEED1Ev	#
+# src/bfs_levels_simd.cpp:57:     return 0;
+	xor	eax, eax	# <retval>
+.L160:
+# src/bfs_levels_simd.cpp:58: }
+	mov	rdx, QWORD PTR 104[rsp]	# tmp298, D.107247
+	sub	rdx, QWORD PTR fs:40	# tmp298, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L220	#,
+	add	rsp, 120	#,
+	.cfi_remember_state
+	.cfi_def_cfa_offset 56
+	pop	rbx	#
+	.cfi_def_cfa_offset 48
+	pop	rbp	#
+	.cfi_def_cfa_offset 40
+	pop	r12	#
+	.cfi_def_cfa_offset 32
+	pop	r13	#
+	.cfi_def_cfa_offset 24
+	pop	r14	#
+	.cfi_def_cfa_offset 16
+	pop	r15	#
+	.cfi_def_cfa_offset 8
+	ret	
+.L197:
+	.cfi_restore_state
+# src/bfs_levels_simd.cpp:11:     int n = 5000;
+	mov	r12d, 5000	# __ret,
+	lea	rbp, 32[rsp]	# tmp254,
+	jmp	.L161	#
+.L224:
+# /usr/include/c++/13/bits/basic_string.tcc:229: 	    _M_data(_M_create(__dnew, size_type(0)));
+	lea	rbp, 32[rsp]	# tmp254,
+	xor	edx, edx	#
+	mov	rdi, r14	#, tmp255
+	mov	rsi, rbp	#, tmp254
+.LEHB8:
+	call	_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_createERmm@PLT	#
+.LEHE8:
+# /usr/include/c++/13/bits/basic_string.h:213:       { _M_dataplus._M_p = __p; }
+	mov	QWORD PTR 64[rsp], rax	# D.96615._M_dataplus._M_p, _96
+# /usr/include/c++/13/bits/basic_string.tcc:229: 	    _M_data(_M_create(__dnew, size_type(0)));
+	mov	rdi, rax	# _96, tmp268
+# /usr/include/c++/13/bits/basic_string.h:250:       { _M_allocated_capacity = __capacity; }
+	mov	rax, QWORD PTR 32[rsp]	# MEM[(long unsigned int *)_69], MEM[(long unsigned int *)_69]
+	mov	QWORD PTR 80[rsp], rax	# D.96615.D.38863._M_allocated_capacity, MEM[(long unsigned int *)_69]
+.L165:
+# /usr/include/c++/13/bits/char_traits.h:435: 	return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+	mov	rdx, rbx	#, tmp171
+	mov	rsi, r12	#, _2
+	call	memcpy@PLT	#
+# /usr/include/c++/13/bits/char_traits.h:435: 	return static_cast<char_type*>(__builtin_memcpy(__s1, __s2, __n));
+	jmp	.L167	#
+.L166:
+	lea	rbp, 32[rsp]	# tmp254,
+# /usr/include/c++/13/bits/char_traits.h:429: 	if (__n == 0)
+	test	rax, rax	# tmp171
+	je	.L167	#,
+	mov	rdi, r13	# _96, _96
+	jmp	.L165	#
+.L198:
+# src/bfs_levels_simd.cpp:43:     );
+	xor	ebx, ebx	# visited_count
+	jmp	.L179	#
+.L226:
+# src/bfs_levels_simd.cpp:23:         std::cerr << "Количество вершин должно быть положительным\n";
+	lea	rsi, .LC15[rip]	# tmp198,
+	lea	rdi, _ZSt4cerr[rip]	# tmp199,
+.LEHB9:
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+.LEHE9:
+.L178:
+# src/bfs_levels_simd.cpp:24:         return 1;
+	mov	eax, 1	# <retval>,
+	jmp	.L160	#
+.L199:
+# /usr/include/c++/13/bits/stl_algobase.h:2127:       for (; __first != __last; ++__first)
+	mov	rdx, rsi	# tmp.565, SR.209
+# /usr/include/c++/13/bits/stl_algobase.h:2126:       typename iterator_traits<_InputIterator>::difference_type __n = 0;
+	xor	eax, eax	# stmp__114.574
+	jmp	.L184	#
+.L170:
+# /usr/include/c++/13/ext/string_conversions.h:88: 	std::__throw_out_of_range(__name);
+	mov	rax, QWORD PTR 104[rsp]	# tmp294, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp294, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L220	#,
+	lea	rdi, .LC14[rip]	# tmp189,
+.LEHB10:
+	call	_ZSt20__throw_out_of_rangePKc@PLT	#
+.LEHE10:
+.L220:
+# src/bfs_levels_simd.cpp:58: }
+	call	__stack_chk_fail@PLT	#
+.L223:
+# /usr/include/c++/13/bits/basic_string.h:646: 	  std::__throw_logic_error(__N("basic_string: "
+	mov	rax, QWORD PTR 104[rsp]	# tmp292, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp292, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L220	#,
+	lea	rdi, .LC13[rip]	# tmp169,
+.LEHB11:
+	call	_ZSt19__throw_logic_errorPKc@PLT	#
+.LEHE11:
+.L225:
+# /usr/include/c++/13/ext/string_conversions.h:85: 	std::__throw_invalid_argument(__name);
+	mov	rax, QWORD PTR 104[rsp]	# tmp293, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp293, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L220	#,
+	lea	rdi, .LC14[rip]	# tmp184,
+.LEHB12:
+	call	_ZSt24__throw_invalid_argumentPKc@PLT	#
+.LEHE12:
+.L201:
+	endbr64	
+# src/bfs_levels_simd.cpp:16:         } catch (const std::exception&) {
+	mov	rdi, rax	# tmp196, tmp283
+	mov	rax, rdx	# tmp197, tmp284
+	vzeroupper
+	jmp	.L177	#
+.L204:
+	endbr64	
+# src/bfs_levels_simd.cpp:58: }
+	mov	rbx, rax	# tmp247, tmp286
+	jmp	.L193	#
+.L205:
+	endbr64	
+# /usr/include/c++/13/ext/string_conversions.h:66: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+	mov	rbp, rax	# tmp192, tmp271
+	mov	r12, rdx	# tmp194, tmp272
+	jmp	.L175	#
+.L203:
+	endbr64	
+# src/graph.hpp:8: struct Graph {
+	mov	rbx, rax	# tmp246, tmp287
+	vzeroupper
+	jmp	.L194	#
+	.section	.gcc_except_table,"a",@progbits
+	.align 4
+.LLSDA4789:
+	.byte	0xff
+	.byte	0x9b
+	.uleb128 .LLSDATT4789-.LLSDATTD4789
+.LLSDATTD4789:
+	.byte	0x1
+	.uleb128 .LLSDACSE4789-.LLSDACSB4789
+.LLSDACSB4789:
+	.uleb128 .LEHB5-.LFB4789
+	.uleb128 .LEHE5-.LEHB5
+	.uleb128 0
+	.uleb128 0
+	.uleb128 .LEHB6-.LFB4789
+	.uleb128 .LEHE6-.LEHB6
+	.uleb128 .L203-.LFB4789
+	.uleb128 0
+	.uleb128 .LEHB7-.LFB4789
+	.uleb128 .LEHE7-.LEHB7
+	.uleb128 .L204-.LFB4789
+	.uleb128 0
+	.uleb128 .LEHB8-.LFB4789
+	.uleb128 .LEHE8-.LEHB8
+	.uleb128 .L201-.LFB4789
+	.uleb128 0x1
+	.uleb128 .LEHB9-.LFB4789
+	.uleb128 .LEHE9-.LEHB9
+	.uleb128 0
+	.uleb128 0
+	.uleb128 .LEHB10-.LFB4789
+	.uleb128 .LEHE10-.LEHB10
+	.uleb128 .L205-.LFB4789
+	.uleb128 0x3
+	.uleb128 .LEHB11-.LFB4789
+	.uleb128 .LEHE11-.LEHB11
+	.uleb128 .L201-.LFB4789
+	.uleb128 0x1
+	.uleb128 .LEHB12-.LFB4789
+	.uleb128 .LEHE12-.LEHB12
+	.uleb128 .L205-.LFB4789
+	.uleb128 0x3
+.LLSDACSE4789:
+	.byte	0x1
+	.byte	0
+	.byte	0
+	.byte	0x7d
+	.align 4
+	.long	DW.ref._ZTISt9exception-.
+.LLSDATT4789:
+	.section	.text.startup
+	.cfi_endproc
+	.section	.text.unlikely
+	.cfi_startproc
+	.cfi_personality 0x9b,DW.ref.__gxx_personality_v0
+	.cfi_lsda 0x1b,.LLSDAC4789
+	.type	main.cold, @function
+main.cold:
+.LFSB4789:
+.L175:
+	.cfi_def_cfa_offset 176
+	.cfi_offset 3, -56
+	.cfi_offset 6, -48
+	.cfi_offset 12, -40
+	.cfi_offset 13, -32
+	.cfi_offset 14, -24
+	.cfi_offset 15, -16
+# /usr/include/c++/13/ext/string_conversions.h:66: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+	cmp	DWORD PTR [rbx], 0	# *_105,
+	je	.L227	#,
+.L176:
+# /usr/include/c++/13/bits/basic_string.h:804:       { _M_dispose(); }
+	mov	rdi, r14	#, tmp255
+	vzeroupper
+	call	_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv@PLT	#
+	mov	rdi, rbp	# tmp196, tmp192
+	mov	rax, r12	# tmp197, tmp194
+.L177:
+# src/bfs_levels_simd.cpp:16:         } catch (const std::exception&) {
+	dec	rax	# tmp197
+	jne	.L228	#,
+# src/bfs_levels_simd.cpp:16:         } catch (const std::exception&) {
+	call	__cxa_begin_catch@PLT	#
+# src/bfs_levels_simd.cpp:17:             std::cerr << "Некорректное количество вершин\n";
+	lea	rsi, .LC22[rip]	# tmp241,
+	lea	rdi, _ZSt4cerr[rip]	# tmp242,
+.LEHB13:
+	call	_ZStlsISt11char_traitsIcEERSt13basic_ostreamIcT_ES5_PKc@PLT	#
+.LEHE13:
+# src/bfs_levels_simd.cpp:19:         }
+	call	__cxa_end_catch@PLT	#
+	jmp	.L178	#
+.L193:
+# src/bfs_levels_simd.cpp:58: }
+	mov	rdi, r13	#, tmp258
+	vzeroupper
+	call	_ZNSt6vectorIiSaIiEED1Ev	#
+.L194:
+# src/graph.hpp:8: struct Graph {
+	lea	rdi, 40[rsp]	# tmp251,
+	call	_ZNSt6vectorIhSaIhEED1Ev	#
+	mov	rax, QWORD PTR 104[rsp]	# tmp297, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp297, MEM[(<address-space-1> long unsigned int *)40B]
+	jne	.L221	#,
+.L195:
+	mov	rdi, rbx	#, tmp246
+.L222:
+.LEHB14:
+	call	_Unwind_Resume@PLT	#
+.LEHE14:
+.L228:
+	mov	rax, QWORD PTR 104[rsp]	# tmp295, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp295, MEM[(<address-space-1> long unsigned int *)40B]
+	je	.L222	#,
+.L221:
+	call	__stack_chk_fail@PLT	#
+.L202:
+	endbr64	
+# src/bfs_levels_simd.cpp:19:         }
+	mov	rbx, rax	# tmp243, tmp285
+	vzeroupper
+	call	__cxa_end_catch@PLT	#
+	mov	rax, QWORD PTR 104[rsp]	# tmp296, D.107247
+	sub	rax, QWORD PTR fs:40	# tmp296, MEM[(<address-space-1> long unsigned int *)40B]
+	je	.L195	#,
+	jmp	.L221	#
+.L227:
+# /usr/include/c++/13/ext/string_conversions.h:66: 	~_Save_errno() { if (errno == 0) errno = _M_errno; }
+	mov	DWORD PTR [rbx], r15d	# *_105, _106
+	jmp	.L176	#
+	.cfi_endproc
+.LFE4789:
+	.section	.gcc_except_table
+	.align 4
+.LLSDAC4789:
+	.byte	0xff
+	.byte	0x9b
+	.uleb128 .LLSDATTC4789-.LLSDATTDC4789
+.LLSDATTDC4789:
+	.byte	0x1
+	.uleb128 .LLSDACSEC4789-.LLSDACSBC4789
+.LLSDACSBC4789:
+	.uleb128 .LEHB13-.LCOLDB23
+	.uleb128 .LEHE13-.LEHB13
+	.uleb128 .L202-.LCOLDB23
+	.uleb128 0
+	.uleb128 .LEHB14-.LCOLDB23
+	.uleb128 .LEHE14-.LEHB14
+	.uleb128 0
+	.uleb128 0
+.LLSDACSEC4789:
+	.byte	0x1
+	.byte	0
+	.byte	0
+	.byte	0x7d
+	.align 4
+	.long	DW.ref._ZTISt9exception-.
+.LLSDATTC4789:
+	.section	.text.unlikely
+	.section	.text.startup
+	.size	main, .-main
+	.section	.text.unlikely
+	.size	main.cold, .-main.cold
+.LCOLDE23:
+	.section	.text.startup
+.LHOTE23:
+	.section	.rodata.cst8,"aM",@progbits,8
+	.align 8
+.LC8:
+	.long	0
+	.long	1072693248
+	.align 8
+.LC9:
+	.long	-1
+	.long	1072693247
+	.section	.rodata.cst4,"aM",@progbits,4
+	.align 4
+.LC10:
+	.long	1333788672
+	.section	.rodata.cst8
+	.align 8
+.LC16:
+	.long	1202590843
+	.long	1065646817
+	.hidden	DW.ref._ZTISt9exception
+	.weak	DW.ref._ZTISt9exception
+	.section	.data.rel.local.DW.ref._ZTISt9exception,"awG",@progbits,DW.ref._ZTISt9exception,comdat
+	.align 8
+	.type	DW.ref._ZTISt9exception, @object
+	.size	DW.ref._ZTISt9exception, 8
+DW.ref._ZTISt9exception:
+	.quad	_ZTISt9exception
+	.hidden	DW.ref.__gxx_personality_v0
+	.weak	DW.ref.__gxx_personality_v0
+	.section	.data.rel.local.DW.ref.__gxx_personality_v0,"awG",@progbits,DW.ref.__gxx_personality_v0,comdat
+	.align 8
+	.type	DW.ref.__gxx_personality_v0, @object
+	.size	DW.ref.__gxx_personality_v0, 8
+DW.ref.__gxx_personality_v0:
+	.quad	__gxx_personality_v0
+	.ident	"GCC: (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+	.section	.note.GNU-stack,"",@progbits
+	.section	.note.gnu.property,"a"
+	.align 8
+	.long	1f - 0f
+	.long	4f - 1f
+	.long	5
+0:
+	.string	"GNU"
+1:
+	.align 8
+	.long	0xc0000002
+	.long	3f - 2f
+2:
+	.long	0x3
+3:
+	.align 8
+4:
