@@ -1,4 +1,4 @@
-"""Графики результатов экспериментов BFS"""
+"""Графики результатов экспериментов BFS. Запуск из корня репозитория."""
 
 import argparse
 import csv
@@ -8,6 +8,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib import font_manager
 
 
 parser = argparse.ArgumentParser(description=__doc__)
@@ -98,23 +99,50 @@ save(fig, "01_compiler_flags")
 
 
 # 2. Преобразование BFS и автоматическая векторизация
+# Вертикальное расположение графиков для удобного чтения в отчёте.
 vec = indexed("vectorization_summary.csv", "variant")
-fig, axes = plt.subplots(1, 2, figsize=(12, 5), layout="constrained")
-bars(
-    axes[0], ["Исходный BFS", "BFS по уровням"],
-    [ms(vec[("bfs_O1_scalar",)]), ms(vec[("bfs_levels_scalar",)])],
-    [GRAY, GREEN]
-)
-axes[0].set_title("Преобразование алгоритма (-O1, без SIMD)")
-grouped(
-    axes[1], ["-O1", "-O2", "-O3"],
-    [ms(vec[(f"bfs_levels_O{i}_native_scalar",)]) for i in (1, 2, 3)],
-    [ms(vec[(f"bfs_levels_O{i}_native_auto",)]) for i in (1, 2, 3)],
-    ("Без векторизации", "Автоматическая SIMD")
-)
-axes[1].set_title("BFS по уровням с -march=native")
-fig.suptitle("Подготовка алгоритма к векторизации (5000 вершин)")
-save(fig, "02_vectorization")
+available_fonts = {font.name for font in font_manager.fontManager.ttflist}
+report_font = next((name for name in ("Liberation Serif", "Times New Roman",
+                                     "DejaVu Serif")
+                    if name in available_fonts), "DejaVu Serif")
+REPORT_STYLE = {
+    "font.family": report_font,
+    "font.size": 10
+}
+
+with plt.rc_context(REPORT_STYLE):
+    fig, axes = plt.subplots(2, 1, figsize=(6.55, 5.8), layout="constrained")
+    ax = axes[0]
+    values = [ms(vec[("bfs_O1_scalar",)]), ms(vec[("bfs_levels_scalar",)])]
+    rects = ax.bar([0, 1], values, color=[BLUE, GREEN], width=0.55)
+    ax.bar_label(rects, fmt="%.2f", padding=3)
+    ax.set_xticks([0, 1], ["Исходный BFS", "BFS по уровням"])
+    ax.set_ylim(0, max(values) * 1.24)
+    ax.set_title("Преобразование алгоритма (-O1, без SIMD)")
+
+    ax = axes[1]
+    x = [0, 1, 2]
+    all_values = []
+    for j, (suffix, label, color) in enumerate((
+        ("scalar", "Без векторизации", BLUE),
+        ("auto", "Автоматическая SIMD", ORANGE)
+    )):
+        values = [ms(vec[(f"bfs_levels_O{i}_native_{suffix}",)])
+                  for i in (1, 2, 3)]
+        all_values.extend(values)
+        rects = ax.bar([i + (j - 0.5) * 0.34 for i in x], values,
+                       width=0.34, color=color, label=label)
+        ax.bar_label(rects, fmt="%.2f", padding=2, fontsize=9)
+    ax.set_xticks(x, ["-O1", "-O2", "-O3"])
+    # Запас по высоте, чтобы легенда не перекрывала подписи столбцов.
+    ax.set_ylim(0, max(all_values) * 1.48)
+    ax.set_title("BFS по уровням с -march=native")
+    ax.legend(loc="upper right", fontsize=9)
+    for ax in axes:
+        ax.set_ylabel("Медианное время, мс")
+        ax.grid(axis="y", alpha=0.2)
+        ax.set_axisbelow(True)
+    save(fig, "02_vectorization")
 
 
 # 3. Сравнение ширины SIMD и способов векторизации
@@ -156,94 +184,105 @@ def result(n, variant, threads=1):
 
 
 # 5. Время многопоточной реализации
-fig, axes = plt.subplots(1, 2, figsize=(12, 5), layout="constrained")
-for n, ax in zip(SIZES, axes):
-    for variant, name, color in (
-        ("bfs_parallel_scalar", "Без SIMD", BLUE),
-        ("bfs_parallel_simd", "С SIMD", ORANGE)
-    ):
-        ax.plot(THREADS, [ms(result(n, variant, p)) for p in THREADS],
-                marker="o", color=color, label=name)
-    ax.set_xticks(THREADS)
-    ax.set_ylim(bottom=0)
-    ax.set_xlabel("Количество потоков")
-    ax.set_title(f"{n} вершин")
-    ax.legend()
-    time_axis(ax)
-fig.suptitle("Влияние числа потоков на время обхода")
-save(fig, "05_parallel_time")
+with plt.rc_context(REPORT_STYLE):
+    fig, axes = plt.subplots(2, 1, figsize=(6.55, 5.6),
+                             layout="constrained")
+    for n, ax in zip(SIZES, axes):
+        for variant, name, color in (
+            ("bfs_parallel_scalar", "Без SIMD", BLUE),
+            ("bfs_parallel_simd", "С SIMD", ORANGE)
+        ):
+            ax.plot(THREADS, [ms(result(n, variant, p)) for p in THREADS],
+                    marker="o", color=color, label=name)
+        ax.set_xticks(THREADS)
+        ax.set_ylim(bottom=0)
+        ax.set_title(f"{n} вершин")
+        ax.set_ylabel("Медианное время, мс")
+        ax.grid(alpha=0.22)
+        ax.legend(loc="upper right")
+    axes[1].set_xlabel("Количество потоков")
+    save(fig, "05_parallel_time")
 
 
 # 6. Итоговое сравнение основных реализаций
-fig, axes = plt.subplots(1, 2, figsize=(13, 6), layout="constrained")
-for n, ax in zip(SIZES, axes):
-    scalar_p = min(THREADS, key=lambda p: ms(result(n, "bfs_parallel_scalar", p)))
-    simd_p = min(THREADS, key=lambda p: ms(result(n, "bfs_parallel_simd", p)))
+# Обе размерности графа показаны на общей логарифмической шкале.
+with plt.rc_context(REPORT_STYLE):
+    fig, ax = plt.subplots(figsize=(6.55, 4.0), layout="constrained")
     configs = [
-        ("Исходный BFS, -O0", "bfs_O0", 1),
-        ("Исходный BFS, -O1", "bfs_O1", 1),
-        ("BFS по уровням, без SIMD", "bfs_levels_scalar", 1),
-        ("Автоматическая SIMD, 512 бит", "bfs_levels_auto_512", 1),
-        ("SIMD с aligned, 512 бит", "bfs_aligned_clause", 1),
-        (f"OpenMP без SIMD ({scalar_p} пот.)", "bfs_parallel_scalar", scalar_p),
-        (f"OpenMP + SIMD ({simd_p} пот.)", "bfs_parallel_simd", simd_p)
+        ("Исходный BFS, -O0", "bfs_O0"),
+        ("Исходный BFS, -O1", "bfs_O1"),
+        ("BFS по уровням, без SIMD", "bfs_levels_scalar"),
+        ("Автоматическая SIMD, 512 бит", "bfs_levels_auto_512"),
+        ("SIMD с aligned, 512 бит", "bfs_aligned_clause"),
+        ("OpenMP без SIMD (лучший p)", "bfs_parallel_scalar"),
+        ("OpenMP + SIMD (лучший p)", "bfs_parallel_simd")
     ]
-    values = [ms(result(n, variant, p)) for _, variant, p in configs]
-    y = list(range(len(configs)))
-    # Точки на логарифмической шкале позволяют различать быстрые варианты.
-    ax.scatter(values, y, color=[GRAY, GRAY, BLUE, BLUE, ORANGE, GREEN, GREEN],
-               s=65, zorder=3)
-    for i, value in enumerate(values):
-        ax.annotate(f"{value:.2f}", (value, i), xytext=(7, 0),
-                    textcoords="offset points", va="center", fontsize=9)
-    ax.set_yticks(y, [name for name, _, _ in configs])
+    all_values = []
+    for j, (n, color) in enumerate(zip(SIZES, (BLUE, ORANGE))):
+        values, counts = [], []
+        for _, variant in configs:
+            p = (min(THREADS, key=lambda p: ms(result(n, variant, p)))
+                 if variant.startswith("bfs_parallel") else 1)
+            counts.append(p)
+            values.append(ms(result(n, variant, p)))
+        all_values.extend(values)
+        y = [i + (j - 0.5) * 0.23 for i in range(len(configs))]
+        ax.scatter(values, y, color=color, label=f"{n} вершин",
+                   s=30, zorder=3)
+        for i, (value, yy) in enumerate(zip(values, y)):
+            label = f"{value:.2f}"
+            if i >= 5:
+                label += f" (p={counts[i]})"
+            ax.annotate(label, (value, yy), xytext=(4, 0),
+                        textcoords="offset points", va="center", fontsize=8)
+    ax.set_yticks(range(len(configs)), [name for name, _ in configs])
     ax.invert_yaxis()
     ax.set_xscale("log")
-    ax.set_xlim(min(values) * 0.8, max(values) * 1.9)
+    ax.set_xlim(min(all_values) * 0.75, max(all_values) * 1.9)
+    ax.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("Медианное время, мс (логарифмическая шкала)")
-    ax.set_title(f"{n} вершин")
-    ax.grid(axis="x", which="both", alpha=0.25)
-fig.suptitle("Итоговое сравнение реализаций BFS")
-save(fig, "06_final_comparison")
+    ax.grid(axis="x", which="both", alpha=0.22)
+    ax.legend(loc="lower right", fontsize=9)
+    save(fig, "06_final_comparison")
 
 
 theory = indexed("theory_summary.csv", "vertices", "variant", "threads")
 
 
 # 7–8. Сопоставление теории и эксперимента
-for metric, ylabel, title, filename, scale in (
-    ("speedup", "Ускорение, раз", "Ускорение по числу потоков",
-     "07_speedup_theory", 1),
-    ("efficiency", "Эффективность, %", "Эффективность использования потоков",
-     "08_efficiency_theory", 100)
-):
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained",
-                             sharex=True, sharey=True)
-    for i, n in enumerate(SIZES):
-        for j, (variant, label) in enumerate(
-            (("scalar", "без SIMD"), ("simd", "с SIMD"))
-        ):
-            ax = axes[i, j]
-            rows = [theory[(str(n), variant, str(p))] for p in THREADS]
-            for suffix, color, style, text in (
-                ("theory", BLUE, "--", "Закон Амдала"),
-                ("actual", ORANGE, "-", "Эксперимент")
+with plt.rc_context(REPORT_STYLE):
+    for metric, ylabel, filename, scale in (
+        ("speedup", "Ускорение, раз", "07_speedup_theory", 1),
+        ("efficiency", "Эффективность, %", "08_efficiency_theory", 100)
+    ):
+        fig, axes = plt.subplots(2, 2, figsize=(6.55, 6.6),
+                                 layout="constrained",
+                                 sharex=True, sharey=True)
+        for i, n in enumerate(SIZES):
+            for j, (variant, label) in enumerate(
+                (("scalar", "без SIMD"), ("simd", "с SIMD"))
             ):
-                values = [float(row[f"{metric}_{suffix}"]) * scale for row in rows]
-                ax.plot(THREADS, values, marker="o", color=color,
-                        linestyle=style, label=text)
-            ax.set_title(f"{n} вершин, {label}")
-            ax.set_xticks(THREADS)
-            ax.set_ylim(bottom=0)
-            if metric == "efficiency":
-                ax.set_ylim(0, 105)
-            ax.grid(alpha=0.25)
-            ax.legend(loc="best")
-            if i == 1:
-                ax.set_xlabel("Количество потоков")
-            if j == 0:
-                ax.set_ylabel(ylabel)
-    fig.suptitle(title + ": теория и эксперимент")
-    save(fig, filename)
+                ax = axes[i, j]
+                rows = [theory[(str(n), variant, str(p))] for p in THREADS]
+                for suffix, color, style, text in (
+                    ("theory", BLUE, "--", "Закон Амдала"),
+                    ("actual", ORANGE, "-", "Эксперимент")
+                ):
+                    values = [float(row[f"{metric}_{suffix}"]) * scale
+                              for row in rows]
+                    ax.plot(THREADS, values, marker="o", markersize=3.5,
+                            color=color, linestyle=style, label=text)
+                ax.set_title(f"{n} вершин, {label}", fontsize=10)
+                ax.set_xticks(THREADS)
+                ax.set_ylim(bottom=0)
+                if metric == "efficiency":
+                    ax.set_ylim(0, 105)
+                ax.grid(alpha=0.25)
+                ax.legend(fontsize=8, loc="best")
+                if i == 1:
+                    ax.set_xlabel("Количество потоков")
+                if j == 0:
+                    ax.set_ylabel(ylabel)
+        save(fig, filename)
 
 print("Все 8 графиков успешно построены.")
